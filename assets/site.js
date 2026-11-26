@@ -214,6 +214,7 @@
       ['Клиент на линии, спрашивает, входит ли эвакуация в его КАСКО.', 'Проверил полис клиента: эвакуация входит, доплаты не будет. Скажите ему это и оформляйте заявку, время подачи появится после назначения.'],
       ['Напиши партнёру, что акт осмотра нужен до пятницы.', 'Добрый день! Чтобы закрыть дело вовремя, пришлите, пожалуйста, акт осмотра до пятницы. Если что-то мешает, напишите, поможем.'],
       ['Что делать, если подрядчик не подтвердил выезд?', 'Передайте заявку следующему подрядчику в списке и отметьте причину в CRM. Нашёл в регламенте отдела эвакуации, раздел про назначение.'],
+      ['Что обещали клиенту по заявке 48213 и чем всё закончилось?', 'Обещали эвакуатор за 60 минут, приехал через 75. Клиент пожаловался, оператор дал скидку на следующую заявку. Нашёл в базе заявок на офисном сервере.'],
     ]
     let cur = 0, run = 0, auto = true, timer = 0
     const sleep = (ms) => new Promise((r) => { timer = setTimeout(r, ms) })
@@ -223,6 +224,7 @@
       aiw.classList.remove('auto'); void aiw.offsetWidth; if (auto) aiw.classList.add('auto')
       const [q, a] = talk[k]
       chat.innerHTML = ''
+      if (tabs[k].classList.contains('loc')) { const n = document.createElement('div'); n.className = 'lc-note mono in'; n.textContent = 'Локальная модель · данные не покидают офис'; chat.appendChild(n) }
       const me = document.createElement('div'); me.className = 'msg me in'; me.textContent = q; chat.appendChild(me)
       await sleep(reduce ? 0 : 500); if (id !== run) return
       const bot = document.createElement('div'); bot.className = 'msg bot in'
