@@ -206,6 +206,41 @@
   })
   ST.create({ trigger: '.pipe', start: 'top 85%', onEnter: () => document.querySelector('.pipe').classList.add('run') })
   ST.create({ trigger: '.aiw', start: 'top 85%', onEnter: () => document.querySelector('.aiw').classList.add('run') })
+  /* ── Агенты LibreChat: клик переключает разговор, ответ печатается. До первого клика агенты листаются сами. */
+  {
+    const aiw = document.querySelector('.aiw'), chat = aiw?.querySelector('.lc-chat'), tabs = aiw ? [...aiw.querySelectorAll('.ag')] : []
+    const talk = [
+      ['Вот выгрузка заявок на эвакуацию за неделю. Где нарушали SLA?', 'Нарушений 7 из 412. Пять у одного подрядчика в Подмосковье: подача дольше 90 минут ночью. Таблицу по каждой заявке приложил.'],
+      ['Клиент спрашивает, входит ли эвакуация в его КАСКО. Что ответить?', 'Скажите, что проверите условия полиса, и попросите его номер. Если эвакуация не входит, предложите платную и сразу назовите время подачи.'],
+      ['Напиши партнёру, что акт осмотра нужен до пятницы.', 'Добрый день! Чтобы закрыть дело вовремя, пришлите, пожалуйста, акт осмотра до пятницы. Если что-то мешает, напишите, поможем.'],
+      ['Что делать, если подрядчик не подтвердил выезд?', 'Передайте заявку следующему подрядчику в списке и отметьте причину в CRM. Нашёл в регламенте отдела эвакуации, раздел про назначение.'],
+    ]
+    let cur = 0, run = 0, auto = true, timer = 0
+    const sleep = (ms) => new Promise((r) => { timer = setTimeout(r, ms) })
+    const show = async (k) => {
+      const id = ++run; cur = k; clearTimeout(timer)
+      tabs.forEach((t, n) => { t.classList.toggle('on', n === k); t.setAttribute('aria-selected', String(n === k)) })
+      aiw.classList.remove('auto'); void aiw.offsetWidth; if (auto) aiw.classList.add('auto')
+      const [q, a] = talk[k]
+      chat.innerHTML = ''
+      const me = document.createElement('div'); me.className = 'msg me in'; me.textContent = q; chat.appendChild(me)
+      await sleep(reduce ? 0 : 500); if (id !== run) return
+      const bot = document.createElement('div'); bot.className = 'msg bot in'
+      bot.innerHTML = '<b class="dots"><i></i><i></i><i></i></b>'; chat.appendChild(bot)
+      await sleep(reduce ? 0 : 900); if (id !== run) return
+      const ans = document.createElement('span'); ans.className = 'ans'; bot.innerHTML = ''; bot.appendChild(ans)
+      if (reduce) { ans.textContent = a } else {
+        const caret = document.createElement('i'); caret.className = 'caret'
+        for (let n = 1; n <= a.length; n++) { ans.textContent = a.slice(0, n); ans.appendChild(caret); await sleep(16); if (id !== run) return }
+        caret.remove()
+      }
+      if (auto) { await sleep(5200); if (id === run && auto) show((k + 1) % talk.length) }
+    }
+    if (aiw && chat) {
+      tabs.forEach((t, n) => t.addEventListener('click', () => { auto = false; aiw.classList.remove('auto'); show(n) }))
+      ST.create({ trigger: aiw, start: 'top 80%', once: true, onEnter: () => show(0) })
+    }
+  }
 
   /* ── Линия пути рисуется прокруткой. */
   const tl = document.querySelector('.tl'), tlLast = [...tl.querySelectorAll('.tl-item')].pop()

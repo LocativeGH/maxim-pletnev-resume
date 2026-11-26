@@ -566,3 +566,20 @@ main { overflow-x: clip; }
 }
 .flow-cap { flex-basis: 100%; font-style: normal; font-size: calc(12 * var(--u)); color: rgba(255,255,255,.62); margin-bottom: calc(2 * var(--u)); }
 .aiw.run .flow u:nth-of-type(1)::after { animation-delay: 0s; }
+
+/* Агенты-кнопки: наведение, выбранный агент с полосой до автопереключения. Разговор печатает JS. */
+.aiw.run .msg.me, .aiw.run .msg.bot, .aiw.run .dots, .aiw.run .ans { animation: none; }
+.ag { position: relative; overflow: hidden; text-align: left; border: 0; background: transparent; cursor: pointer; font: inherit; transition: background .35s var(--ease), transform .45s var(--ease); }
+.ag:hover { background: rgba(255, 255, 255, .08); transform: translateX(calc(3 * var(--u))); }
+.ag.on, .ag.on:hover { background: rgba(255, 255, 255, .16); transform: none; }
+.ag::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--y); transform: scaleX(0); transform-origin: left; }
+.aiw.auto .ag.on::after { animation: ag-bar 9s linear forwards; }
+@keyframes ag-bar { to { transform: scaleX(1); } }
+.ag:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+.lc-chat .msg { transform-origin: bottom right; }
+.lc-chat .msg.bot { transform-origin: bottom left; }
+.lc-chat .msg.in { animation: msg-in .55s var(--ease) both; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.ans .caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #fff; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.lc-chat .dots { position: static; transform: none; padding: calc(6 * var(--u)) 0; }
