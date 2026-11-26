@@ -52,7 +52,7 @@
     </div>
     <h1 class="h-hero" data-split>Делаю продукты от&nbsp;сценария до&nbsp;<em>продакшена</em></h1>
     <div class="hero-foot">
-      <p class="hero-sub">Я Максим, fullstack AI-разработчик. В одиночку сделал для AvtoApp два продукта: сайт avtoapp.ru, который приносит компании клиентов и выручку, и корпоративный портал, который упрощает работу сотрудникам. А ещё сервис, который читает страховые письма с помощью языковой модели и сам ставит задачи в CRM.</p>
+      <p class="hero-sub">Я Максим, fullstack AI-разработчик. В одиночку сделал для AvtoApp два продукта: сайт avtoapp.ru, который приносит компании клиентов и выручку, и корпоративный портал, который упрощает работу сотрудникам. А ещё AI-сервис, который сам принимает входящие заявки, проверяет их и назначает исполнителей в CRM.</p>
       <div class="hero-acts">
         <a class="btn dark magnetic" href="https://t.me/dxppelganger" target="_blank" rel="noopener"><span>Написать в Telegram</span></a>
         <a class="btn line magnetic" href="#case"><span>Смотреть кейсы</span></a>
@@ -60,7 +60,7 @@
       <nav class="hero-cases" aria-label="Кейсы">
         <a href="#case"><b>Портал AvtoApp</b><span>Подсказки во время звонка, инструкции и обучение</span></a>
         <a href="#site"><b>Сайт avtoapp.ru</b><span>Каталог услуг для водителей и страницы для партнёров</span></a>
-        <a href="#work"><b>Разбор страховых писем</b><span>Из письма через LLM в задачу CRM</span></a>
+        <a href="#work"><b>AI-автоматизация заявок</b><span>От письма до назначенного исполнителя</span></a>
       </nav>
     </div>
   </section>
@@ -162,8 +162,8 @@
     <div class="bento">
       <article class="card c-ai">
         <div class="c-meta mono">Python · LLM · CRM API</div>
-        <h3>Сервис разбора страховых писем</h3>
-        <p>На почту приходит просьба прислать аварийного комиссара. Языковая модель извлекает из письма тип обращения, услугу и адрес. Сервис проверяет данные. Если всё сходится, он создаёт задачу в CRM и назначает её сотруднику.</p>
+        <h3>AI-автоматизация заявок: от письма до исполнителя</h3>
+        <p>Заявка приходит письмом. Языковая модель достаёт из него суть: что нужно сделать, где и для кого. Сервис проверяет данные и, если всё сходится, сам создаёт задачу в CRM и назначает исполнителя. Подходит для любого потока входящих заявок, в AvtoApp работает на обращениях страховых компаний.</p>
         <div class="pipe" aria-hidden="true">
           <div class="pp-track"><i></i></div>
           <div class="pp-step">
@@ -192,10 +192,10 @@
           <div class="lc">
             <div class="lc-side" role="tablist" aria-label="Агенты">
               <div class="lc-h mono">Агенты</div>
-              <button class="ag on" type="button" role="tab" aria-selected="true"><b>Аналитик заявок</b><span class="mono">Claude Sonnet</span></button>
-              <button class="ag" type="button" role="tab" aria-selected="false"><b>Помощник оператора</b><span class="mono">GPT-4o mini</span></button>
-              <button class="ag" type="button" role="tab" aria-selected="false"><b>Черновики писем</b><span class="mono">Llama · локально</span></button>
-              <button class="ag" type="button" role="tab" aria-selected="false"><b>Поиск по регламентам</b><span class="mono">Qwen · локально</span></button>
+              <button class="ag on" type="button" role="tab" aria-selected="true"><b>Аналитик заявок</b><span class="mono">Claude</span></button>
+              <button class="ag" type="button" role="tab" aria-selected="false"><b>Помощник оператора</b><span class="mono">ChatGPT</span></button>
+              <button class="ag" type="button" role="tab" aria-selected="false"><b>Черновики писем</b><span class="mono">Claude</span></button>
+              <button class="ag" type="button" role="tab" aria-selected="false"><b>Поиск по регламентам</b><span class="mono">ChatGPT</span></button>
             </div>
             <div class="lc-chat" aria-live="polite">
               <div class="msg me">Вот выгрузка заявок на эвакуацию за неделю. Где нарушали SLA?</div>
