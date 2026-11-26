@@ -196,16 +196,17 @@
           <div class="lc">
             <div class="lc-side" role="tablist" aria-label="Агенты">
               <div class="lc-h mono">Облако</div>
-              <button class="ag on" type="button" role="tab" aria-selected="true"><b>Аналитик заявок</b><span class="mono">Claude</span></button>
-              <button class="ag" type="button" role="tab" aria-selected="false"><b>Помощник оператора</b><span class="mono">ChatGPT</span></button>
+              <button class="ag on" type="button" role="tab" aria-selected="true"><b>Помощник разработчика</b><span class="mono">Claude</span></button>
+              <button class="ag" type="button" role="tab" aria-selected="false"><b>Обзор рынка</b><span class="mono">ChatGPT</span></button>
               <div class="lc-h mono lc-local">Локально · сервер в офисе</div>
               <button class="ag loc" type="button" role="tab" aria-selected="false"><b>Черновики писем</b><span class="mono">Ollama · свои данные</span></button>
+              <button class="ag loc" type="button" role="tab" aria-selected="false"><b>Аналитик заявок</b><span class="mono">Ollama · свои данные</span></button>
               <button class="ag loc" type="button" role="tab" aria-selected="false"><b>Регламенты компании</b><span class="mono">Ollama · свои данные</span></button>
               <button class="ag loc" type="button" role="tab" aria-selected="false"><b>Клиентская база</b><span class="mono">Ollama · свои данные</span></button>
             </div>
             <div class="lc-chat" aria-live="polite">
-              <div class="msg me">Вот выгрузка заявок на эвакуацию за неделю. Где нарушали SLA?</div>
-              <div class="msg bot"><span class="ans">Нарушений 7 из 412. Пять у одного подрядчика в Подмосковье: подача дольше 90 минут ночью. Таблицу по каждой заявке приложил.</span></div>
+              <div class="msg me">Напиши SQL: доля заявок с подачей дольше 90 минут по регионам за неделю.</div>
+              <div class="msg bot"><span class="ans">Готово. Запрос группирует заявки по регионам, считает долю с подачей дольше 90 минут и сортирует по убыванию. Запустите его у себя: сами данные мне не нужны.</span></div>
             </div>
           </div>
         </div>
