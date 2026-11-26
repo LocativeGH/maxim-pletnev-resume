@@ -164,6 +164,9 @@
       const items = [...r.children]
       items.forEach((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((im) => { im.alt = ''; im.draggable = false; im.loading = 'eager' }); r.appendChild(c) })
       const st = { r, i, drag: 0, vel: 0, down: false, lastX: 0, lastT: 0, moved: 0, w: 0, skew: gs.quickTo(r.children, 'skewX', { duration: .5, ease: 'power3' }) }
+      /* Набор копий должен быть шире экрана с запасом, иначе при завороте справа видна пустота. */
+      const fill = () => { let k = 0; while (r.scrollWidth < (r.children[items.length].offsetLeft - r.children[0].offsetLeft) + innerWidth * 1.3 && k++ < 6) items.forEach((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((im) => { im.alt = ''; im.draggable = false; im.loading = 'eager' }); r.appendChild(c) }); st.skew = gs.quickTo(r.children, 'skewX', { duration: .5, ease: 'power3' }) }
+      fill(); addEventListener('resize', fill)
       const measure = () => { const gap = parseFloat(getComputedStyle(r).columnGap) || 0; st.w = r.children[items.length].offsetLeft - r.children[0].offsetLeft || (r.scrollWidth + gap) / 2 }
       measure(); addEventListener('resize', measure); addEventListener('load', measure)
       r.addEventListener('pointerdown', (e) => { st.down = true; st.moved = 0; st.lastX = e.clientX; st.lastT = performance.now(); st.vel = 0; reel.classList.add('grabbing'); cur.classList.add('grab'); r.setPointerCapture(e.pointerId) })
