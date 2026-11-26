@@ -613,3 +613,12 @@ main { overflow-x: clip; }
   .c-row .btn { width: 100%; justify-content: center; }
   .copied { margin: 0; text-align: center; }
 }
+
+/* Кнопки hero: на компьютере второстепенная слева, главная справа; на телефоне на всю ширину, главная сверху. */
+@media (max-width: 560px) {
+  .hero-acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-acts .btn { width: 100%; justify-content: center; }
+  .hero-acts .btn.dark { order: -1; }
+}
+@media (min-width: 561px) { .hero-acts { display: inline-grid; grid-template-columns: 1fr 1fr; } .hero-acts .btn { justify-content: center; } }
+@media (min-width: 561px) { .hero-acts { justify-self: start; width: max-content; } }
