@@ -154,33 +154,38 @@
   /* ── Сайт avtoapp.ru: телефоны веером, ленты окон едут навстречу друг другу от прокрутки. */
   gs.from('.site-phones .ph', { y: 120, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.site-phones', start: 'top 80%' } })
   {
-    /* Сдвиг ленты = сдвиг от прокрутки + сдвиг от перетаскивания (с инерцией). Края мягко пружинят. */
+    /* Каждый ряд: сдвиг от прокрутки + свой сдвиг от перетаскивания с инерцией.
+       Содержимое ряда продублировано, сдвиг заворачивается по ширине одной копии — края нет. */
     const reel = document.querySelector('.reel'), rows = gs.utils.toArray('.reel-row')
-    const vw = () => innerWidth / 100
-    let prog = 0, drag = 0, vel = 0, down = false, lastX = 0, lastT = 0, moved = 0
+    let prog = 0
     ST.create({ trigger: reel, start: 'top bottom', end: 'bottom top', onUpdate: (st) => { prog = st.progress } })
-    const base = (i) => (i ? -12 + 18 * prog : 4 - 26 * prog) * vw()
-    const lim = (r, i) => { const left = r.offsetLeft, w = r.scrollWidth; return [innerWidth - left - w - base(i), -left - base(i)] }
-    const skew = rows.map((r) => gs.quickTo(r.children, 'skewX', { duration: .5, ease: 'power3' }))
-    reel.addEventListener('pointerdown', (e) => { down = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; reel.classList.add('grabbing'); reel.setPointerCapture(e.pointerId) })
-    reel.addEventListener('pointermove', (e) => {
-      if (!down) return
-      const now = performance.now(), dx = e.clientX - lastX
-      drag += dx; moved += Math.abs(dx); vel = dx / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now
+    const state = rows.map((r, i) => {
+      const items = [...r.children]
+      items.forEach((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((im) => { im.alt = ''; im.draggable = false }); r.appendChild(c) })
+      const st = { r, i, drag: 0, vel: 0, down: false, lastX: 0, lastT: 0, moved: 0, w: 0, skew: gs.quickTo(r.children, 'skewX', { duration: .5, ease: 'power3' }) }
+      const measure = () => { const gap = parseFloat(getComputedStyle(r).columnGap) || 0; st.w = r.children[items.length].offsetLeft - r.children[0].offsetLeft || (r.scrollWidth + gap) / 2 }
+      measure(); addEventListener('resize', measure); addEventListener('load', measure)
+      r.addEventListener('pointerdown', (e) => { st.down = true; st.moved = 0; st.lastX = e.clientX; st.lastT = performance.now(); st.vel = 0; reel.classList.add('grabbing'); cur.classList.add('grab'); r.setPointerCapture(e.pointerId) })
+      r.addEventListener('pointermove', (e) => {
+        if (!st.down) return
+        const now = performance.now(), dx = e.clientX - st.lastX
+        st.drag += dx; st.moved += Math.abs(dx); st.vel = dx / Math.max(1, now - st.lastT) * 16; st.lastX = e.clientX; st.lastT = now
+      })
+      const up = () => { st.down = false; reel.classList.remove('grabbing'); cur.classList.remove('grab') }
+      r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up)
+      r.addEventListener('click', (e) => { if (st.moved > 6) e.preventDefault() }, true)
+      return st
     })
-    const up = () => { down = false; reel.classList.remove('grabbing') }
-    reel.addEventListener('pointerup', up); reel.addEventListener('pointercancel', up)
-    reel.addEventListener('click', (e) => { if (moved > 6) e.preventDefault() }, true)
     reel.addEventListener('dragstart', (e) => e.preventDefault())
+    const vw = () => innerWidth / 100
     gs.ticker.add(() => {
-      if (!down) { drag += vel; vel *= .94 }
-      /* общий допустимый диапазон — пересечение пределов обеих лент */
-      const [a0, b0] = lim(rows[0], 0), [a1, b1] = lim(rows[1], 1)
-      const lo = Math.max(a0, a1), hi = Math.min(b0, b1)
-      if (!down) { if (drag < lo) { drag += (lo - drag) * .12; vel *= .5 } else if (drag > hi) { drag += (hi - drag) * .12; vel *= .5 } }
-      rows.forEach((r, i) => { r.style.transform = `translate3d(${base(i) + drag}px,0,0)` })
-      const k = gs.utils.clamp(-6, 6, (down ? vel : vel) * -.35)
-      skew.forEach((q) => q(k))
+      state.forEach((st) => {
+        if (!st.down) { st.drag += st.vel; st.vel *= .95 }
+        const base = (st.i ? -30 + 24 * prog : -6 - 30 * prog) * vw()
+        const x = st.w ? gs.utils.wrap(-st.w, 0, base + st.drag) : base + st.drag
+        st.r.style.transform = `translate3d(${x}px,0,0)`
+        st.skew(gs.utils.clamp(-6, 6, st.vel * -.35))
+      })
     })
     if (fine) {
       reel.addEventListener('pointerenter', () => cur.classList.add('drag'))

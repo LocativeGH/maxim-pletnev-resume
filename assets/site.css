@@ -444,3 +444,11 @@ main > section { padding-inline: var(--pad); }
 .cursor.drag span { transform: scale(8.4); background: var(--v); box-shadow: none; }
 .cursor.drag b { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 img { -webkit-user-drag: none; user-drag: none; }
+
+/* Над лентами системный курсор прячется, видна только фиолетовая подсказка «тяни». */
+@media (hover: hover) and (pointer: fine) { .js .reel, .js .reel.grabbing { cursor: none; } }
+.cursor.drag.grab span { transform: scale(7); }
+.cursor.drag.grab b { transform: translate(-50%, -50%) scale(.9); }
+.reel-row.r2 { margin-left: 0; }
+.reel-row { touch-action: pan-y; }
+main { overflow-x: clip; }
