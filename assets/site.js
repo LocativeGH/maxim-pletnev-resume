@@ -250,7 +250,7 @@
   const tl = document.querySelector('.tl'), tlLast = [...tl.querySelectorAll('.tl-item')].pop()
   const fitLine = () => { tl.querySelector('.tl-line').style.height = tlLast.offsetTop + 'px' }
   fitLine(); addEventListener('resize', fitLine); addEventListener('load', fitLine); document.fonts?.ready.then(fitLine)
-  gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: true } })
+  gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: .8 } })
   gs.utils.toArray('.tl-item h3').forEach((h) => gs.from(h, { x: -40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }))
 
   /* ── Строки стека: бегут сами медленно и бесконечно. Прокрутка плавно разгоняет и чуть наклоняет,

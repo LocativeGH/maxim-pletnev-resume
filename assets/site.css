@@ -598,3 +598,18 @@ main { overflow-x: clip; }
 .file b { font-size: calc(13 * var(--u)); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .file span { font-size: calc(12 * var(--u)); opacity: .65; }
 .bento .c-infra p, .bento .c-ai p { max-width: 72ch; }
+
+/* Телефоны: рамка и скругления в долях ширины телефона, на любом размере выглядят одинаково тонко. */
+.ph { container-type: inline-size; padding: 0; background: none; border-radius: 13cqw; box-shadow: 0 calc(40 * var(--u)) calc(80 * var(--u)) calc(-36 * var(--u)) rgba(40, 20, 100, .5); }
+.ph .scr { border-radius: 13cqw; box-shadow: 0 0 0 2.6cqw #1b1730, 0 0 0 calc(2.6cqw + 1px) rgba(255, 255, 255, .08); }
+
+/* Линия пути: плавно догоняет прокрутку, кончик растворяется. */
+.tl-line i { background: linear-gradient(to bottom, var(--v) 0, var(--v) calc(100% - 80px), rgba(124, 58, 237, 0) 100%); }
+
+@media (max-width: 560px) {
+  .h-contact { font-size: 64px; line-height: 1; }
+  .h-contact [data-split] > *, .h-contact .tg > * { padding-bottom: 0; margin-bottom: 0; }
+  .c-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .c-row .btn { width: 100%; justify-content: center; }
+  .copied { margin: 0; text-align: center; }
+}
