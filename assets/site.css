@@ -488,3 +488,50 @@ main { overflow-x: clip; }
 @media (max-width: 1280px) { .h-hero { font-size: clamp(38px, 7.4vw, 96px); max-width: 16ch; } }
 @media (min-width: 1281px) { .h-hero { font-size: clamp(calc(40 * var(--u)), 4.4vw, calc(88 * var(--u))); max-width: 15ch; } }
 @media (min-width: 1281px) { .h-hero { font-size: clamp(calc(44 * var(--u)), 6vw, calc(118 * var(--u))); max-width: 13ch; } }
+
+/* AI-инфраструктура: чат с агентом и сценарий автоматизации, проигрывается по кругу (10 с). */
+.bento .c-infra { grid-column: span 7; }
+.bento .c-proto { grid-column: span 5; }
+.aiw { display: grid; gap: calc(16 * var(--u)); }
+.chat { border-radius: calc(22 * var(--u)); background: rgba(13, 11, 20, .28); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); padding: calc(18 * var(--u)); display: grid; gap: calc(12 * var(--u)); }
+.chat-top { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: calc(12 * var(--u)); color: rgba(255, 255, 255, .72); }
+.chat-top i { width: calc(8 * var(--u)); height: calc(8 * var(--u)); border-radius: 50%; background: #a3e635; }
+.msg { max-width: 88%; padding: calc(12 * var(--u)) calc(16 * var(--u)); border-radius: calc(18 * var(--u)); font-size: calc(15 * var(--u)); line-height: 1.45; }
+.msg.me { justify-self: end; background: #fff; color: var(--ink); border-bottom-right-radius: calc(6 * var(--u)); }
+.msg.bot { justify-self: start; background: rgba(255, 255, 255, .12); color: #fff; border-bottom-left-radius: calc(6 * var(--u)); min-height: calc(46 * var(--u)); position: relative; }
+.route { display: flex; flex-wrap: wrap; gap: calc(6 * var(--u)); font-size: calc(12 * var(--u)); }
+.route span { padding: calc(5 * var(--u)) calc(10 * var(--u)); border-radius: 99px; color: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); }
+.route span:first-child { color: #fff; box-shadow: none; padding-left: 0; }
+.route span:first-child::after { content: " →"; color: rgba(255, 255, 255, .5); }
+.flow { display: flex; align-items: center; gap: calc(6 * var(--u)); font-size: calc(12 * var(--u)); flex-wrap: wrap; }
+.flow span { padding: calc(8 * var(--u)) calc(12 * var(--u)); border-radius: calc(10 * var(--u)); background: rgba(255, 255, 255, .1); color: #fff; }
+.flow span.ai { background: var(--y); color: var(--ink); font-weight: 600; }
+.flow u { flex: 1 1 calc(14 * var(--u)); min-width: calc(14 * var(--u)); height: 2px; text-decoration: none; background: rgba(255, 255, 255, .25); position: relative; overflow: hidden; }
+.flow u::after { content: ""; position: absolute; inset: 0; background: #fff; transform: translateX(-100%); }
+.dots { display: inline-flex; gap: 4px; position: absolute; left: calc(16 * var(--u)); top: 50%; transform: translateY(-50%); }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .8); }
+/* Без JS/при reduce: всё видно сразу. С JS — сцена проигрывается. */
+.aiw.run .msg.me { animation: ai-in 10s infinite var(--ease); }
+.aiw.run .route { animation: ai-in2 10s infinite var(--ease); }
+.aiw.run .route span:not(:first-child) { animation: ai-pick 10s infinite; }
+.aiw.run .route span:nth-child(3) { animation-delay: .25s; } .aiw.run .route span:nth-child(4) { animation-delay: .5s; }
+.aiw.run .route span.on { animation-name: ai-pick-on; }
+.aiw.run .msg.bot { animation: ai-in3 10s infinite var(--ease); }
+.aiw.run .dots { animation: ai-dots 10s infinite; }
+.aiw.run .dots i { animation: ai-bounce .9s infinite; } .aiw.run .dots i:nth-child(2) { animation-delay: .15s; } .aiw.run .dots i:nth-child(3) { animation-delay: .3s; }
+.aiw.run .ans { animation: ai-ans 10s infinite; }
+.aiw.run .flow u::after { animation: ai-wire 10s infinite; }
+.aiw.run .flow u:nth-of-type(2)::after { animation-delay: .35s; } .aiw.run .flow u:nth-of-type(3)::after { animation-delay: .7s; }
+@keyframes ai-in { 0%, 2% { opacity: 0; transform: translateY(12px); } 8%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ai-in2 { 0%, 12% { opacity: 0; transform: translateY(10px); } 18%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ai-pick { 0%, 20% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); } 23% { box-shadow: inset 0 0 0 1px #fff; } 27%, 100% { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); } }
+@keyframes ai-pick-on { 0%, 28% { background: transparent; color: rgba(255,255,255,.6); } 32%, 92% { background: #fff; color: var(--ink); } 100% { background: transparent; } }
+@keyframes ai-in3 { 0%, 32% { opacity: 0; transform: translateY(12px); } 36%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes ai-dots { 0%, 36% { opacity: 1; } 48%, 100% { opacity: 0; } }
+@keyframes ai-ans { 0%, 47% { opacity: 0; } 54%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ai-wire { 0%, 58% { transform: translateX(-100%); } 66% { transform: translateX(0); } 74%, 100% { transform: translateX(100%); } }
+@keyframes ai-bounce { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-3px); opacity: 1; } }
+@media (max-width: 900px) { .bento .c-infra, .bento .c-proto { grid-column: 1 / -1; } }
+.bento .c-proto .wf { width: clamp(calc(96 * var(--u)), 8.4vw, calc(160 * var(--u))); }
+.msg.old { opacity: .55; animation: none !important; font-size: calc(14 * var(--u)); }
+.chat { min-height: calc(360 * var(--u)); align-content: end; }

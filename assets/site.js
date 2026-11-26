@@ -205,6 +205,7 @@
       clearProps: 'clipPath', scrollTrigger: { trigger: c, start: 'top 88%' } })
   })
   ST.create({ trigger: '.pipe', start: 'top 85%', onEnter: () => document.querySelector('.pipe').classList.add('run') })
+  ST.create({ trigger: '.aiw', start: 'top 85%', onEnter: () => document.querySelector('.aiw').classList.add('run') })
 
   /* ── Линия пути рисуется прокруткой. */
   const tl = document.querySelector('.tl'), tlLast = [...tl.querySelectorAll('.tl-item')].pop()
