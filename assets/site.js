@@ -138,18 +138,11 @@
   })
   gs.from('.fact', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.facts', start: 'top 80%' } })
 
-  /* ── Экраны едут вбок. */
-  if (desktop) {
-    const track = document.querySelector('.hs-track')
-    const dist = () => track.scrollWidth - innerWidth
-    const hs = gs.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hscroll', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: '.hs-pin', invalidateOnRefresh: true } })
-    gs.utils.toArray('.slide').forEach((s) => {
-      gs.from(s.querySelector('.s-img'), { scale: .86, rotate: 2, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left right', end: 'center center', scrub: true } })
-      gs.from(s.querySelector('.s-txt'), { x: 120, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left right', end: 'left 20%', scrub: true } })
-    })
-  } else {
-    gs.utils.toArray('.slide').forEach((s) => gs.from(s, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 88%' } }))
-  }
+  /* ── Экраны кейса: сетка, плитки поднимаются по очереди, картинка чуть приближается. */
+  gs.utils.toArray('.slide').forEach((s, i) => {
+    gs.from(s, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', delay: (i % 3) * .1, scrollTrigger: { trigger: s, start: 'top 90%' } })
+    gs.from(s.querySelector('.s-img img'), { scale: 1.12, duration: 1.6, ease: 'expo.out', delay: (i % 3) * .1, scrollTrigger: { trigger: s, start: 'top 90%' } })
+  })
 
   /* ── Телефоны всплывают с параллаксом. */
   gs.utils.toArray('.phones .ph').forEach((p, i) => {

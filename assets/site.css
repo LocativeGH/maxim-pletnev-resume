@@ -341,3 +341,19 @@ main > section { padding-inline: var(--pad); }
 .cursor { mix-blend-mode: normal; }
 .cursor span { background: var(--ink); box-shadow: 0 0 0 1.5px #fff; transition: transform .35s var(--ease), background-color .35s, box-shadow .35s; }
 .cursor.big span { background: transparent; box-shadow: inset 0 0 0 .35px #fff, 0 0 0 .35px var(--ink); }
+
+/* Экраны кейса сеткой, без закрепления. */
+.hscroll { margin-inline: 0; }
+.hs-pin { height: auto; overflow: visible; display: block; }
+.hs-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(56 * var(--u)) calc(28 * var(--u)); padding: 0; flex-direction: initial; }
+.slide { width: auto; display: flex; flex-direction: column; gap: calc(22 * var(--u)); }
+.slide .s-img { order: -1; transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.slide:hover .s-img { transform: translateY(calc(-6 * var(--u))); box-shadow: 0 0 0 1px var(--line), 0 calc(60 * var(--u)) calc(110 * var(--u)) calc(-50 * var(--u)) rgba(40, 20, 100, .55); }
+.s-img img { transition: transform 1s var(--ease); }
+.slide:hover .s-img img { transform: scale(1.03); }
+.s-txt h3 { font-size: clamp(calc(24 * var(--u)), 1.9vw, calc(36 * var(--u))); }
+.s-txt p { margin-top: calc(10 * var(--u)); font-size: calc(17 * var(--u)); max-width: 40ch; }
+@media (max-width: 1100px) { .hs-track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hs-track { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+.slide { align-items: stretch; }
+.slide .s-txt h3 { font-size: clamp(calc(22 * var(--u)), 1.5vw, calc(30 * var(--u))); letter-spacing: -.035em; }
