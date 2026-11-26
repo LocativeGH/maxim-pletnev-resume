@@ -189,16 +189,21 @@
         <h3>AI-инфраструктура AvtoApp</h3>
         <p>Развернул для коллег AI-платформу с LibreChat, OpenRouter и n8n. Локальные модели запустил через Ollama и llama.cpp. Собрал агентов под отдельные задачи и снизил расходы на запросы к API.</p>
         <div class="aiw" aria-hidden="true">
-          <div class="chat">
-            <div class="chat-top mono"><i></i>LibreChat · агент «Диспетчер»</div>
-            <div class="msg me old">Собери сводку по заявкам за вчера</div>
-            <div class="msg bot old">Готово: сводка в Telegram-чате отдела, просрочки по SLA отмечены.</div>
-            <div class="msg me">Клиент пишет: «машина не заводится, стою на МКАДе». Что предложить?</div>
-            <div class="route mono"><span>OpenRouter</span><span class="on">Claude</span><span>GPT</span><span>Llama · Ollama</span></div>
-            <div class="msg bot"><b class="dots"><i></i><i></i><i></i></b><span class="ans">Техпомощь на месте: прикурить или заменить аккумулятор. Если не поможет — эвакуатор. Заявку создал, дальше передаёт n8n.</span></div>
+          <div class="lc">
+            <div class="lc-side">
+              <div class="lc-h mono">Агенты</div>
+              <div class="ag on"><b>Аналитик заявок</b><span class="mono">Claude Sonnet</span></div>
+              <div class="ag"><b>Помощник оператора</b><span class="mono">GPT-4o mini</span></div>
+              <div class="ag"><b>Черновики писем</b><span class="mono">Llama · локально</span></div>
+              <div class="ag"><b>Поиск по регламентам</b><span class="mono">Qwen · локально</span></div>
+            </div>
+            <div class="lc-chat">
+              <div class="msg me">Вот выгрузка заявок на эвакуацию за неделю. Где нарушали SLA?</div>
+              <div class="msg bot"><b class="dots"><i></i><i></i><i></i></b><span class="ans">Нарушений 7 из 412. Пять у одного подрядчика в Подмосковье: подача дольше 90 минут ночью. Таблицу по каждой заявке приложил.</span></div>
+            </div>
           </div>
           <div class="flow mono">
-            <span>Webhook</span><u></u><span class="ai">LLM-агент</span><u></u><span>CRM</span><u></u><span>Telegram</span>
+            <span>Каждое утро 9:00</span><u></u><span>Выгрузка из CRM</span><u></u><span class="ai">Аналитик заявок</span><u></u><span>Telegram отдела</span>
           </div>
         </div>
       </article>
