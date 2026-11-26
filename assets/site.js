@@ -210,7 +210,7 @@
   {
     const aiw = document.querySelector('.aiw'), chat = aiw?.querySelector('.lc-chat'), tabs = aiw ? [...aiw.querySelectorAll('.ag')] : []
     const talk = [
-      ['Вот выгрузка заявок на эвакуацию за неделю. Где нарушали SLA?', 'Нарушений 7 из 412. Пять у одного подрядчика в Подмосковье: подача дольше 90 минут ночью. Таблицу по каждой заявке приложил.'],
+      ['Вот выгрузка заявок на эвакуацию за неделю. Где нарушали SLA?', 'Нарушений 7 из 412. Пять у одного подрядчика в Подмосковье: подача дольше 90 минут ночью. Таблицу по каждой заявке приложил.', ['Заявки_эвакуация_17–23_ноября.xlsx', '412 строк · 86 КБ'], ['Нарушения_SLA_17–23_ноября.xlsx', '7 строк · 12 КБ']],
       ['Клиент на линии, спрашивает, входит ли эвакуация в его КАСКО.', 'Проверил полис клиента: эвакуация входит, доплаты не будет. Скажите ему это и оформляйте заявку, время подачи появится после назначения.'],
       ['Напиши партнёру, что акт осмотра нужен до пятницы.', 'Добрый день! Чтобы закрыть дело вовремя, пришлите, пожалуйста, акт осмотра до пятницы. Если что-то мешает, напишите, поможем.'],
       ['Что делать, если подрядчик не подтвердил выезд?', 'Передайте заявку следующему подрядчику в списке и отметьте причину в CRM. Нашёл в регламенте отдела эвакуации, раздел про назначение.'],
@@ -222,10 +222,11 @@
       const id = ++run; cur = k; clearTimeout(timer)
       tabs.forEach((t, n) => { t.classList.toggle('on', n === k); t.setAttribute('aria-selected', String(n === k)) })
       aiw.classList.remove('auto'); void aiw.offsetWidth; if (auto) aiw.classList.add('auto')
-      const [q, a] = talk[k]
+      const [q, a, qf, af] = talk[k]
+      const file = (f) => { const d = document.createElement('div'); d.className = 'file in'; d.innerHTML = '<i>XLS</i><b></b><span></span>'; d.querySelector('b').textContent = f[0]; d.querySelector('span').textContent = f[1]; return d }
       chat.innerHTML = ''
       if (tabs[k].classList.contains('loc')) { const n = document.createElement('div'); n.className = 'lc-note mono in'; n.textContent = 'Локальная модель · данные не покидают офис'; chat.appendChild(n) }
-      const me = document.createElement('div'); me.className = 'msg me in'; me.textContent = q; chat.appendChild(me)
+      const me = document.createElement('div'); me.className = 'msg me in'; me.textContent = q; if (qf) me.appendChild(file(qf)); chat.appendChild(me)
       await sleep(reduce ? 0 : 500); if (id !== run) return
       const bot = document.createElement('div'); bot.className = 'msg bot in'
       bot.innerHTML = '<b class="dots"><i></i><i></i><i></i></b>'; chat.appendChild(bot)
@@ -236,6 +237,7 @@
         for (let n = 1; n <= a.length; n++) { ans.textContent = a.slice(0, n); ans.appendChild(caret); await sleep(16); if (id !== run) return }
         caret.remove()
       }
+      if (af) bot.appendChild(file(af))
       if (auto) { await sleep(5200); if (id === run && auto) show((k + 1) % talk.length) }
     }
     if (aiw && chat) {
