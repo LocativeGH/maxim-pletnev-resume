@@ -163,9 +163,9 @@
   ST.create({ trigger: '.pipe', start: 'top 85%', onEnter: () => document.querySelector('.pipe').classList.add('run') })
 
   /* ── Линия пути рисуется прокруткой. */
-  const tl = document.querySelector('.tl'), tlLast = tl.querySelector('.tl-item:last-of-type')
+  const tl = document.querySelector('.tl'), tlLast = [...tl.querySelectorAll('.tl-item')].pop()
   const fitLine = () => { tl.querySelector('.tl-line').style.height = tlLast.offsetTop + 'px' }
-  fitLine(); addEventListener('resize', fitLine)
+  fitLine(); addEventListener('resize', fitLine); addEventListener('load', fitLine); document.fonts?.ready.then(fitLine)
   gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: true } })
   gs.utils.toArray('.tl-item h3').forEach((h) => gs.from(h, { x: -40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }))
 

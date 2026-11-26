@@ -423,3 +423,12 @@ main > section { padding-inline: var(--pad); }
   .lw { width: 78vw; }
 }
 @media (max-width: 560px) { .site-phones { height: 380px; } .site-phones .ph { width: 128px; } }
+
+/* Образование под опытом: тихие строки, без точек на линии. */
+.edu { margin-top: calc(64 * var(--u)); padding-top: calc(28 * var(--u)); border-top: 1px solid var(--line); }
+.edu-row { display: grid; grid-template-columns: calc(190 * var(--u)) minmax(0, 1fr) auto; gap: calc(20 * var(--u)); align-items: baseline; padding: calc(16 * var(--u)) 0; border-bottom: 1px solid var(--line); }
+.edu-row b { font-size: calc(20 * var(--u)); letter-spacing: -.02em; }
+.edu-row span { color: var(--ink-2); }
+.edu-row i { font-style: normal; color: var(--ink-3); }
+.exp .tl-item h3 { font-size: clamp(calc(28 * var(--u)), 2.8vw, calc(48 * var(--u))); }
+@media (max-width: 560px) { .edu-row { grid-template-columns: minmax(0, 1fr) auto; } .edu-row span { grid-column: 1 / -1; grid-row: 2; } }
