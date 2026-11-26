@@ -477,3 +477,13 @@ main { overflow-x: clip; }
 .hero-foot { margin-top: calc(36 * var(--u)); }
 .hero-cases { margin-top: calc(36 * var(--u)); }
 .site-fact span { max-width: 14ch; }
+
+/* Тексты v3: длинный заголовок hero, два абзаца кейса, подпись под «Напишите мне». */
+.h-hero { font-size: clamp(calc(40 * var(--u)), 5vw, calc(100 * var(--u))); max-width: 14ch; line-height: .98; }
+.hero-sub { max-width: 52ch; font-size: clamp(calc(18 * var(--u)), 1.3vw, calc(22 * var(--u))); }
+.ci-main .lead + .lead { margin-top: calc(18 * var(--u)); }
+.exp-side .h2 { max-width: 11ch; }
+.c-lead { margin-top: calc(28 * var(--u)); }
+.hero-cases span { max-width: 26ch; }
+@media (max-width: 1280px) { .h-hero { font-size: clamp(38px, 7.4vw, 96px); max-width: 16ch; } }
+@media (min-width: 1281px) { .h-hero { font-size: clamp(calc(40 * var(--u)), 4.4vw, calc(88 * var(--u))); max-width: 15ch; } }

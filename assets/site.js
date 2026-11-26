@@ -53,7 +53,7 @@
   /* ── Почта в буфер. */
   const copy = document.getElementById('copy'), copied = document.getElementById('copied')
   copy?.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(copy.dataset.mail); copied.textContent = 'почта скопирована'; setTimeout(() => { copied.textContent = '' }, 2200) }
+    try { await navigator.clipboard.writeText(copy.dataset.mail); copied.textContent = 'Адрес скопирован'; setTimeout(() => { copied.textContent = '' }, 2200) }
     catch { location.href = 'mailto:' + copy.dataset.mail }
   })
 
@@ -235,7 +235,7 @@
 
 
   /* ── Финальная надпись проявляется буквами снизу. */
-  gs.from('.contact .label', { opacity: 0, y: 20, duration: 1, scrollTrigger: { trigger: '.contact', start: 'top 80%' } })
+  
 
   addEventListener('load', () => ST.refresh())
 })()
