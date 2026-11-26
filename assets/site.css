@@ -453,3 +453,27 @@ img { -webkit-user-drag: none; user-drag: none; }
 .reel-row { touch-action: pan-y; }
 main { overflow-x: clip; }
 .reel .lw { will-change: transform; backface-visibility: hidden; }
+
+/* Hero v2. Заголовок занимает левую часть, сцена — правую, не пересекаются. */
+.h-hero { font-size: clamp(calc(44 * var(--u)), 6.3vw, calc(124 * var(--u))); max-width: 10.5ch; }
+.h-hero em { font-style: normal; color: var(--v); }
+.hero-stage { width: min(43vw, calc(840 * var(--u))); aspect-ratio: 1 / .9; transform: translateY(-48%); }
+.hs-win { width: 86%; }
+.hs-site { top: auto; bottom: 6%; right: 18%; width: 70%; transform: rotateY(-10deg) rotateX(4deg); transform-origin: left center; z-index: 1; }
+.hs-ph { left: 0; bottom: 2%; width: 24%; z-index: 2; }
+.hs-chip { z-index: 3; }
+.hs-chip.c1 { right: 0; top: 46%; bottom: auto; }
+.hs-chip.c2 { left: 22%; top: auto; bottom: -2%; }
+.hero-cases { margin-top: calc(44 * var(--u)); display: flex; gap: calc(10 * var(--u)); flex-wrap: wrap; }
+.hero-cases a { display: grid; gap: calc(2 * var(--u)); padding: calc(14 * var(--u)) calc(18 * var(--u)); border-radius: calc(16 * var(--u)); background: rgba(255, 255, 255, .62); box-shadow: inset 0 0 0 1px var(--line); transition: background .35s, box-shadow .35s, transform .5s var(--ease); }
+.hero-cases a:hover { background: #fff; box-shadow: inset 0 0 0 1px rgba(124, 58, 237, .35); transform: translateY(calc(-3 * var(--u))); }
+.hero-cases b { font-size: calc(16 * var(--u)); font-weight: 700; letter-spacing: -.01em; }
+.hero-cases span { font-size: calc(14 * var(--u)); color: var(--ink-3); }
+@media (min-width: 1281px) { .hero-foot { grid-template-columns: minmax(0, 46vw); } }
+@media (max-width: 1280px) { .h-hero { max-width: 15ch; font-size: clamp(44px, 8.4vw, 110px); } }
+@media (max-width: 560px) { .hero-cases a { width: 100%; } }
+.h-hero { max-width: 13ch; font-size: clamp(calc(44 * var(--u)), 6vw, calc(118 * var(--u))); }
+.hero { padding-top: calc(110 * var(--u)); padding-bottom: calc(56 * var(--u)); }
+.hero-foot { margin-top: calc(36 * var(--u)); }
+.hero-cases { margin-top: calc(36 * var(--u)); }
+.site-fact span { max-width: 14ch; }

@@ -83,24 +83,25 @@
   /* ── Загрузка → hero. */
   const hero = splits.get(document.querySelector('.h-hero'))
   gs.set(hero.words, { yPercent: 110 })
-  gs.set('.hero-sub, .hero-acts > *, .top', { opacity: 0, y: 16 })
+  gs.set('.hero-sub, .hero-acts > *, .hero-cases a, .top', { opacity: 0, y: 16 })
   const n = { v: 0 }, ld = document.getElementById('ld')
   const intro = gs.timeline()
   intro.to(n, { v: 100, duration: 1.4, ease: 'power3.inOut', onUpdate: () => { ld.textContent = Math.round(n.v) } })
     .to(loader, { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '+=.08')
     .to(hero.words, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .045 }, '-=.55')
     .to('.top', { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }, '-=1')
-    .to('.hero-sub, .hero-acts > *', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=.8')
+    .to('.hero-sub, .hero-acts > *, .hero-cases a', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=.8')
     .add(() => loader.remove())
 
   /* Сцена hero: появляется после заголовка, наклоняется за курсором, уезжает при прокрутке. */
   const stageEl = document.querySelector('.hero-stage')
   if (stageEl && getComputedStyle(stageEl).display !== 'none') {
-    gs.set('.hs-win, .hs-ph, .hs-chip', { opacity: 0, y: 60 })
-    intro.to('.hs-win', { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, '-=1.1')
+    gs.set('.hs-win, .hs-ph, .hs-chip', { opacity: 0, y: 70 })
+    intro.to('.hs-win', { opacity: 1, y: 0, duration: 1.5, ease: 'expo.out', stagger: .16 }, '-=1.1')
       .to('.hs-ph', { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, '-=1.2')
       .to('.hs-chip', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .12 }, '-=1.1')
-    gs.to('.hs-win', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    gs.to('.hs-site', { yPercent: -26, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    gs.to('.hs-win:not(.hs-site)', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
     gs.to('.hs-ph', { yPercent: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
     if (fine) {
       const rx = gs.quickTo(stageEl, 'rotationX', { duration: .9, ease: 'power3' }), ry = gs.quickTo(stageEl, 'rotationY', { duration: .9, ease: 'power3' })
@@ -209,12 +210,29 @@
   gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: true } })
   gs.utils.toArray('.tl-item h3').forEach((h) => gs.from(h, { x: -40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }))
 
-  /* ── Строки стека: едут от прокрутки, наклоняются от скорости. */
-  const rows = gs.utils.toArray('.velo-track')
-  rows.forEach((t, i) => { t.textContent = t.textContent.repeat(4) })
-  const skew = gs.quickTo(rows, 'skewX', { duration: .5, ease: 'power3' })
-  rows.forEach((t, i) => gs.fromTo(t, { xPercent: i ? -40 : 0 }, { xPercent: i ? 0 : -40, ease: 'none', scrollTrigger: { trigger: '.skills', start: 'top bottom', end: 'bottom top', scrub: true } }))
-  ST.create({ trigger: '.skills', start: 'top bottom', end: 'bottom top', onUpdate: (s) => skew(gs.utils.clamp(-12, 12, s.getVelocity() / -260)) })
+  /* ── Строки стека: бегут сами медленно и бесконечно. Прокрутка плавно разгоняет и чуть наклоняет,
+     после остановки скорость и наклон затухают за ~1 с, без рывка. */
+  {
+    const tracks = gs.utils.toArray('.velo-track')
+    tracks.forEach((t) => { t.textContent = t.textContent.repeat(4) })
+    let boost = 0, tilt = 0, visible = false
+    const pos = tracks.map(() => 0)
+    ST.create({ trigger: '.skills', start: 'top bottom', end: 'bottom top', onToggle: (st) => { visible = st.isActive } })
+    gs.ticker.add((time, dt) => {
+      if (!visible) return
+      const v = lenis ? lenis.velocity : 0
+      const k = Math.min(1, dt / 16.7)
+      boost += (gs.utils.clamp(-14, 14, v * .35) - boost) * .06 * k
+      tilt += (gs.utils.clamp(-7, 7, v * -.25) - tilt) * .08 * k
+      tracks.forEach((t, i) => {
+        const dir = i ? 1 : -1, quarter = t.scrollWidth / 4
+        pos[i] += (dir * .6 + dir * boost) * k
+        pos[i] = gs.utils.wrap(-quarter, 0, pos[i])
+        t.style.transform = `translate3d(${pos[i]}px,0,0) skewX(${tilt.toFixed(2)}deg)`
+      })
+    })
+  }
+
 
   /* ── Финальная надпись проявляется буквами снизу. */
   gs.from('.contact .label', { opacity: 0, y: 20, duration: 1, scrollTrigger: { trigger: '.contact', start: 'top 80%' } })
