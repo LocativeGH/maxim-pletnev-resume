@@ -31,6 +31,8 @@
   }
   requestAnimationFrame(draw)
 
+  document.querySelectorAll('img').forEach((i) => { i.draggable = false })
+
   /* ── Курсор и магнитные кнопки. */
   const cur = document.querySelector('.cursor')
   if (fine && !reduce) {
@@ -151,9 +153,40 @@
 
   /* ── Сайт avtoapp.ru: телефоны веером, ленты окон едут навстречу друг другу от прокрутки. */
   gs.from('.site-phones .ph', { y: 120, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.site-phones', start: 'top 80%' } })
-  gs.utils.toArray('.reel-row').forEach((r, i) => {
-    gs.fromTo(r, { x: i ? '-12vw' : '4vw' }, { x: i ? '6vw' : '-22vw', ease: 'none', scrollTrigger: { trigger: '.reel', start: 'top bottom', end: 'bottom top', scrub: true } })
-  })
+  {
+    /* Сдвиг ленты = сдвиг от прокрутки + сдвиг от перетаскивания (с инерцией). Края мягко пружинят. */
+    const reel = document.querySelector('.reel'), rows = gs.utils.toArray('.reel-row')
+    const vw = () => innerWidth / 100
+    let prog = 0, drag = 0, vel = 0, down = false, lastX = 0, lastT = 0, moved = 0
+    ST.create({ trigger: reel, start: 'top bottom', end: 'bottom top', onUpdate: (st) => { prog = st.progress } })
+    const base = (i) => (i ? -12 + 18 * prog : 4 - 26 * prog) * vw()
+    const lim = (r, i) => { const left = r.offsetLeft, w = r.scrollWidth; return [innerWidth - left - w - base(i), -left - base(i)] }
+    const skew = rows.map((r) => gs.quickTo(r.children, 'skewX', { duration: .5, ease: 'power3' }))
+    reel.addEventListener('pointerdown', (e) => { down = true; moved = 0; lastX = e.clientX; lastT = performance.now(); vel = 0; reel.classList.add('grabbing'); reel.setPointerCapture(e.pointerId) })
+    reel.addEventListener('pointermove', (e) => {
+      if (!down) return
+      const now = performance.now(), dx = e.clientX - lastX
+      drag += dx; moved += Math.abs(dx); vel = dx / Math.max(1, now - lastT) * 16; lastX = e.clientX; lastT = now
+    })
+    const up = () => { down = false; reel.classList.remove('grabbing') }
+    reel.addEventListener('pointerup', up); reel.addEventListener('pointercancel', up)
+    reel.addEventListener('click', (e) => { if (moved > 6) e.preventDefault() }, true)
+    reel.addEventListener('dragstart', (e) => e.preventDefault())
+    gs.ticker.add(() => {
+      if (!down) { drag += vel; vel *= .94 }
+      /* общий допустимый диапазон — пересечение пределов обеих лент */
+      const [a0, b0] = lim(rows[0], 0), [a1, b1] = lim(rows[1], 1)
+      const lo = Math.max(a0, a1), hi = Math.min(b0, b1)
+      if (!down) { if (drag < lo) { drag += (lo - drag) * .12; vel *= .5 } else if (drag > hi) { drag += (hi - drag) * .12; vel *= .5 } }
+      rows.forEach((r, i) => { r.style.transform = `translate3d(${base(i) + drag}px,0,0)` })
+      const k = gs.utils.clamp(-6, 6, (down ? vel : vel) * -.35)
+      skew.forEach((q) => q(k))
+    })
+    if (fine) {
+      reel.addEventListener('pointerenter', () => cur.classList.add('drag'))
+      reel.addEventListener('pointerleave', () => cur.classList.remove('drag'))
+    }
+  }
 
   /* ── Бенто: карточки раскрываются по очереди. */
   gs.utils.toArray('.bento .card').forEach((c, i) => {

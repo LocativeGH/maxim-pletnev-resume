@@ -434,3 +434,13 @@ main > section { padding-inline: var(--pad); }
 @media (max-width: 560px) { .edu-row { grid-template-columns: minmax(0, 1fr) auto; } .edu-row span { grid-column: 1 / -1; grid-row: 2; } }
 .reel { overflow: visible; }
 .skills { overflow: visible; }
+
+/* Ленты можно тянуть: курсор-подсказка, без выделения и перетаскивания картинок. */
+.reel { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.reel.grabbing { cursor: grabbing; }
+.reel .lw { transform-origin: 50% 100%; }
+.reel img { pointer-events: none; }
+.cursor b { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%) scale(.4); opacity: 0; font: 600 calc(14 * var(--u)) var(--sans); color: #fff; white-space: nowrap; transition: opacity .3s, transform .45s var(--ease); }
+.cursor.drag span { transform: scale(8.4); background: var(--v); box-shadow: none; }
+.cursor.drag b { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+img { -webkit-user-drag: none; user-drag: none; }
