@@ -115,7 +115,7 @@
     if (el.classList.contains('h-hero')) return
     gs.from(s.words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: el, start: 'top 85%' } })
   })
-  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row, .m-txt').forEach((el) => {
+  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row, .m-txt, .site-fact').forEach((el) => {
     gs.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
   })
 
@@ -149,12 +149,18 @@
     gs.fromTo(p, { y: 160 + i * 70 }, { y: i === 1 ? -48 : 0, ease: 'none', scrollTrigger: { trigger: '.phones', start: 'top bottom', end: 'center center', scrub: 1 } })
   })
 
+  /* ── Сайт avtoapp.ru: телефоны веером, ленты окон едут навстречу друг другу от прокрутки. */
+  gs.from('.site-phones .ph', { y: 120, opacity: 0, duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.site-phones', start: 'top 80%' } })
+  gs.utils.toArray('.reel-row').forEach((r, i) => {
+    gs.fromTo(r, { x: i ? '-12vw' : '4vw' }, { x: i ? '6vw' : '-22vw', ease: 'none', scrollTrigger: { trigger: '.reel', start: 'top bottom', end: 'bottom top', scrub: true } })
+  })
+
   /* ── Бенто: карточки раскрываются по очереди. */
   gs.utils.toArray('.bento .card').forEach((c, i) => {
     gs.from(c, { y: 90, opacity: 0, clipPath: 'inset(10% 4% 0% 4% round 28px)', duration: 1.3, ease: 'expo.out', delay: (i % 2) * .12,
       clearProps: 'clipPath', scrollTrigger: { trigger: c, start: 'top 88%' } })
   })
-  ST.create({ trigger: '.json', start: 'top 80%', onEnter: () => document.querySelector('.json').classList.add('on') })
+  ST.create({ trigger: '.pipe', start: 'top 85%', onEnter: () => document.querySelector('.pipe').classList.add('run') })
 
   /* ── Линия пути рисуется прокруткой. */
   const tl = document.querySelector('.tl'), tlLast = tl.querySelector('.tl-item:last-of-type')
