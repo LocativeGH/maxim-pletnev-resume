@@ -487,3 +487,4 @@ main { overflow-x: clip; }
 .hero-cases span { max-width: 26ch; }
 @media (max-width: 1280px) { .h-hero { font-size: clamp(38px, 7.4vw, 96px); max-width: 16ch; } }
 @media (min-width: 1281px) { .h-hero { font-size: clamp(calc(40 * var(--u)), 4.4vw, calc(88 * var(--u))); max-width: 15ch; } }
+@media (min-width: 1281px) { .h-hero { font-size: clamp(calc(44 * var(--u)), 6vw, calc(118 * var(--u))); max-width: 13ch; } }
