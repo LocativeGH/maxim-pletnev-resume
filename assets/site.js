@@ -81,18 +81,34 @@
   /* ── Загрузка → hero. */
   const hero = splits.get(document.querySelector('.h-hero'))
   gs.set(hero.words, { yPercent: 110 })
-  gs.set('.dateline, .hero-sub, .hero-acts > *, .top, .scroll-cue', { opacity: 0, y: 16 })
+  gs.set('.hero-sub, .hero-acts > *, .top', { opacity: 0, y: 16 })
   const n = { v: 0 }, ld = document.getElementById('ld')
   const intro = gs.timeline()
   intro.to(n, { v: 100, duration: 1.4, ease: 'power3.inOut', onUpdate: () => { ld.textContent = Math.round(n.v) } })
     .to(loader, { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '+=.08')
     .to(hero.words, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .045 }, '-=.55')
-    .to('.dateline, .top', { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }, '-=1')
-    .to('.hero-sub, .hero-acts > *, .scroll-cue', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=.8')
+    .to('.top', { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }, '-=1')
+    .to('.hero-sub, .hero-acts > *', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=.8')
     .add(() => loader.remove())
 
+  /* Сцена hero: появляется после заголовка, наклоняется за курсором, уезжает при прокрутке. */
+  const stageEl = document.querySelector('.hero-stage')
+  if (stageEl && getComputedStyle(stageEl).display !== 'none') {
+    gs.set('.hs-win, .hs-ph, .hs-chip', { opacity: 0, y: 60 })
+    intro.to('.hs-win', { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, '-=1.1')
+      .to('.hs-ph', { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, '-=1.2')
+      .to('.hs-chip', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .12 }, '-=1.1')
+    gs.to('.hs-win', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    gs.to('.hs-ph', { yPercent: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+    if (fine) {
+      const rx = gs.quickTo(stageEl, 'rotationX', { duration: .9, ease: 'power3' }), ry = gs.quickTo(stageEl, 'rotationY', { duration: .9, ease: 'power3' })
+      addEventListener('pointermove', (e) => { ry((e.clientX / innerWidth - .5) * 10); rx((e.clientY / innerHeight - .5) * -8) })
+      gs.utils.toArray('.hs-chip').forEach((c, i) => gs.to(c, { y: i ? 10 : -10, duration: 3 + i, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.6 }))
+    }
+  }
+
   /* Hero уходит назад при прокрутке. */
-  gs.to('.h-hero', { yPercent: -18, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+  gs.to('.h-hero, .hero-foot', { yPercent: -18, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
 
   /* Остальные заголовки — слова снизу по мере появления. */
   splits.forEach((s, el) => {
@@ -145,7 +161,7 @@
     const cards = gs.utils.toArray('.card')
     cards.forEach((c, i) => {
       if (i === cards.length - 1) return
-      gs.to(c, { scale: .9 - (cards.length - i) * .01, opacity: .45, filter: 'blur(2px)', ease: 'none',
+      gs.to(c, { scale: .9 - (cards.length - i) * .01, filter: 'blur(3px) brightness(.72) saturate(.8)', ease: 'none',
         scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } })
     })
   }

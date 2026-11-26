@@ -55,7 +55,7 @@ main > section { padding-inline: var(--pad); }
 .dateline { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; color: var(--ink); padding: 9px 16px; border-radius: 999px; background: #fff; box-shadow: 0 1px 0 var(--line), inset 0 0 0 1px var(--line); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: ping 2.4s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .5); } 70%, 100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
-.h-hero { margin-top: 28px; font-weight: 700; font-size: clamp(44px, 7.4vw, 136px); line-height: .94; letter-spacing: -.055em; max-width: 15ch; text-wrap: balance; }
+.h-hero { margin-top: 0; font-weight: 700; font-size: clamp(44px, 7.4vw, 136px); line-height: .94; letter-spacing: -.055em; max-width: 15ch; text-wrap: balance; }
 .hero-foot { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 520px) auto; justify-content: space-between; align-items: end; gap: 32px; }
 .hero-sub { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: var(--ink-2); }
 .hero-acts { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -89,12 +89,12 @@ main > section { padding-inline: var(--pad); }
 .bar u { text-decoration: none; margin: 0 auto; transform: translateX(-26px); font-family: var(--mono); font-size: 12px; color: var(--ink-3); background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 3px 48px; }
 .device img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
 
-.stats { margin-top: clamp(48px, 7vw, 100px); display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; border-top: 1px solid var(--line); }
+.stats { margin-top: clamp(48px, 7vw, 100px); display: grid; grid-template-columns: 1fr 1fr 1.3fr; border-top: 1px solid var(--line); }
 .stat { padding: 32px 24px 0 0; border-right: 1px solid var(--line); }
 .stat + .stat { padding-left: 24px; }
 .stat:last-child { border-right: 0; }
 .stat b { display: block; font-size: clamp(56px, 7.4vw, 132px); font-weight: 700; letter-spacing: -.06em; line-height: .9; font-variant-numeric: tabular-nums; }
-.stat:first-child b { color: var(--v); }
+
 .stat > span { display: block; margin-top: 14px; font-size: 16px; color: var(--ink-2); max-width: 22ch; }
 .roles { margin-top: 48px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .roles span:not(.mono) { font-size: 15px; font-weight: 500; padding: 9px 16px; border-radius: 999px; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px var(--line); }
@@ -220,3 +220,29 @@ main > section { padding-inline: var(--pad); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
 }
+
+/* Маска строк SplitText не режет выносные элементы (у, д, р). */
+[data-split] > * { padding-bottom: .16em; margin-bottom: -.16em; }
+
+/* Hero: окно портала и телефон справа, в глубине, реагируют на курсор и прокрутку. */
+.hero-stage { position: absolute; right: var(--pad); top: 50%; width: min(40vw, 760px); aspect-ratio: 1 / .82; transform: translateY(-46%); perspective: 1600px; pointer-events: none; }
+.hs-win { position: absolute; right: 0; top: 0; width: 92%; border-radius: 16px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px var(--line), 0 60px 120px -50px rgba(40, 20, 100, .5); transform: rotateY(-14deg) rotateX(6deg); transform-origin: right center; }
+.hs-win .bar { height: 26px; } .hs-win .bar i { width: 9px; height: 9px; } .hs-win .bar u { font-size: 10px; padding: 2px 30px; }
+.hs-win img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+.hs-ph { position: absolute; left: 2%; bottom: 0; width: 27%; transform: rotate(-4deg); }
+.hs-chip { position: absolute; padding: 12px 18px; border-radius: 16px; background: #fff; font-size: 15px; color: var(--ink-2); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgba(40, 20, 100, .45); white-space: nowrap; }
+.hs-chip b { color: var(--ink); font-weight: 700; margin-right: 4px; }
+.hs-chip.c1 { right: 4%; bottom: 14%; }
+.hs-chip.c2 { left: 30%; top: 62%; }
+.h-hero, .hero-foot { position: relative; z-index: 1; }
+.h-hero { max-width: 11.5ch; }
+@media (min-width: 1281px) { .hero-foot { grid-template-columns: minmax(0, 560px); justify-content: start; } .hero-acts { margin-top: 4px; } }
+@media (max-width: 1280px) { .hero-stage { display: none; } .h-hero { max-width: 15ch; } }
+
+/* Кейс: большая цифра справа от вступления. */
+.case-intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: end; }
+.big3 { text-align: right; }
+.big3 b { display: block; font-size: clamp(160px, 22vw, 380px); font-weight: 800; line-height: .78; letter-spacing: -.07em; color: var(--v); font-variant-numeric: tabular-nums; }
+.big3 span { display: block; margin-top: 18px; margin-left: auto; font-size: 17px; color: var(--ink-2); max-width: 20ch; }
+@media (max-width: 900px) { .case-intro { grid-template-columns: minmax(0, 1fr); } .big3 { text-align: left; } .big3 span { margin-left: 0; } }
