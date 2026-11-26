@@ -115,7 +115,7 @@
     if (el.classList.contains('h-hero')) return
     gs.from(s.words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: el, start: 'top 85%' } })
   })
-  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row').forEach((el) => {
+  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row, .m-txt').forEach((el) => {
     gs.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
   })
 
@@ -136,7 +136,7 @@
     el.textContent = '0'
     gs.to(o, { v: to, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' }, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('ru-RU') } })
   })
-  gs.from('.stat', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.stats', start: 'top 85%' } })
+  gs.from('.fact', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.facts', start: 'top 80%' } })
 
   /* ── Экраны едут вбок. */
   if (desktop) {
@@ -156,18 +156,17 @@
     gs.fromTo(p, { y: 160 + i * 70 }, { y: i === 1 ? -48 : 0, ease: 'none', scrollTrigger: { trigger: '.phones', start: 'top bottom', end: 'center center', scrub: 1 } })
   })
 
-  /* ── Стопка карточек: предыдущая уходит вглубь. */
-  if (desktop) {
-    const cards = gs.utils.toArray('.card')
-    cards.forEach((c, i) => {
-      if (i === cards.length - 1) return
-      gs.to(c, { scale: .9 - (cards.length - i) * .01, filter: 'blur(3px) brightness(.72) saturate(.8)', ease: 'none',
-        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } })
-    })
-  }
+  /* ── Бенто: карточки раскрываются по очереди. */
+  gs.utils.toArray('.bento .card').forEach((c, i) => {
+    gs.from(c, { y: 90, opacity: 0, clipPath: 'inset(10% 4% 0% 4% round 28px)', duration: 1.3, ease: 'expo.out', delay: (i % 2) * .12,
+      clearProps: 'clipPath', scrollTrigger: { trigger: c, start: 'top 88%' } })
+  })
   ST.create({ trigger: '.json', start: 'top 80%', onEnter: () => document.querySelector('.json').classList.add('on') })
 
   /* ── Линия пути рисуется прокруткой. */
+  const tl = document.querySelector('.tl'), tlLast = tl.querySelector('.tl-item:last-of-type')
+  const fitLine = () => { tl.querySelector('.tl-line').style.height = tlLast.offsetTop + 'px' }
+  fitLine(); addEventListener('resize', fitLine)
   gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: true } })
   gs.utils.toArray('.tl-item h3').forEach((h) => gs.from(h, { x: -40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }))
 
