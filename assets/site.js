@@ -8,23 +8,23 @@
   /* ── Аврора: несколько мягких пятен на холсте, медленно дрейфуют, одно тянется к курсору. */
   const cv = document.querySelector('.aurora'), ctx = cv.getContext('2d')
   let W = 0, H = 0, mx = .7, my = .2
+  /* Одна палитра: фиолетовый бренда и его холодный сосед. Пятна у краёв, текст на чистом фоне. */
   const blobs = [
-    { c: [124, 58, 237], r: .42, x: .78, y: .14, sp: .00012, ph: 0 },
-    { c: [248, 115, 67], r: .3, x: .92, y: .5, sp: .00016, ph: 2 },
-    { c: [96, 165, 250], r: .36, x: .08, y: .86, sp: .0001, ph: 4 },
-    { c: [251, 226, 122], r: .22, x: .55, y: .32, sp: .0002, ph: 1 },
+    { c: [124, 58, 237], r: .4, x: .86, y: .12, sp: .00012, ph: 0 },
+    { c: [167, 139, 250], r: .3, x: .98, y: .62, sp: .00016, ph: 2 },
+    { c: [129, 140, 248], r: .34, x: .02, y: .96, sp: .0001, ph: 4 },
   ]
   const resize = () => { const d = Math.min(devicePixelRatio, 1.5); W = cv.width = innerWidth * d / 2; H = cv.height = innerHeight * d / 2 }
   resize(); addEventListener('resize', resize)
   const draw = (t) => {
     ctx.clearRect(0, 0, W, H)
     blobs.forEach((b, i) => {
-      const k = i === 0 ? .35 : 0
+      const k = i === 0 ? .2 : 0
       const x = (b.x + Math.sin(t * b.sp + b.ph) * .08) * (1 - k) + mx * k
       const y = (b.y + Math.cos(t * b.sp * 1.3 + b.ph) * .08) * (1 - k) + my * k
       const r = b.r * Math.max(W, H)
       const g = ctx.createRadialGradient(x * W, y * H, 0, x * W, y * H, r)
-      g.addColorStop(0, `rgba(${b.c},.55)`); g.addColorStop(1, `rgba(${b.c},0)`)
+      g.addColorStop(0, `rgba(${b.c},.42)`); g.addColorStop(1, `rgba(${b.c},0)`)
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
     })
     if (!reduce) requestAnimationFrame(draw)
@@ -129,7 +129,7 @@
     const hs = gs.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hscroll', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: '.hs-pin', invalidateOnRefresh: true } })
     gs.utils.toArray('.slide').forEach((s) => {
       gs.from(s.querySelector('.s-img'), { scale: .86, rotate: 2, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left right', end: 'center center', scrub: true } })
-      gs.from(s.querySelector('.s-txt'), { opacity: 0, x: 80, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left 90%', end: 'left 40%', scrub: true } })
+      gs.from(s.querySelector('.s-txt'), { x: 120, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left right', end: 'left 20%', scrub: true } })
     })
   } else {
     gs.utils.toArray('.slide').forEach((s) => gs.from(s, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 88%' } }))
