@@ -118,7 +118,7 @@
     if (el.classList.contains('h-hero')) return
     gs.from(s.words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: el, start: 'top 85%' } })
   })
-  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row, .m-txt, .site-fact').forEach((el) => {
+  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row, .m-txt').forEach((el) => {
     gs.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
   })
 
