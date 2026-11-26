@@ -1,0 +1,169 @@
+(() => {
+  const root = document.documentElement
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
+  const desktop = matchMedia('(min-width: 901px)').matches
+  if (reduce) root.classList.add('reduce')
+
+  /* ── Аврора: несколько мягких пятен на холсте, медленно дрейфуют, одно тянется к курсору. */
+  const cv = document.querySelector('.aurora'), ctx = cv.getContext('2d')
+  let W = 0, H = 0, mx = .7, my = .2
+  const blobs = [
+    { c: [124, 58, 237], r: .42, x: .78, y: .14, sp: .00012, ph: 0 },
+    { c: [248, 115, 67], r: .3, x: .92, y: .5, sp: .00016, ph: 2 },
+    { c: [96, 165, 250], r: .36, x: .08, y: .86, sp: .0001, ph: 4 },
+    { c: [251, 226, 122], r: .22, x: .55, y: .32, sp: .0002, ph: 1 },
+  ]
+  const resize = () => { const d = Math.min(devicePixelRatio, 1.5); W = cv.width = innerWidth * d / 2; H = cv.height = innerHeight * d / 2 }
+  resize(); addEventListener('resize', resize)
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H)
+    blobs.forEach((b, i) => {
+      const k = i === 0 ? .35 : 0
+      const x = (b.x + Math.sin(t * b.sp + b.ph) * .08) * (1 - k) + mx * k
+      const y = (b.y + Math.cos(t * b.sp * 1.3 + b.ph) * .08) * (1 - k) + my * k
+      const r = b.r * Math.max(W, H)
+      const g = ctx.createRadialGradient(x * W, y * H, 0, x * W, y * H, r)
+      g.addColorStop(0, `rgba(${b.c},.55)`); g.addColorStop(1, `rgba(${b.c},0)`)
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+    })
+    if (!reduce) requestAnimationFrame(draw)
+  }
+  requestAnimationFrame(draw)
+
+  /* ── Курсор и магнитные кнопки. */
+  const cur = document.querySelector('.cursor')
+  if (fine && !reduce) {
+    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy
+    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; mx = e.clientX / innerWidth; my = e.clientY / innerHeight })
+    const loop = () => { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop) }
+    loop()
+    document.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('pointerenter', () => cur.classList.add('big'))
+      el.addEventListener('pointerleave', () => cur.classList.remove('big'))
+    })
+    document.querySelectorAll('.magnetic').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .35}px)` })
+      b.addEventListener('pointerleave', () => { b.style.transition = 'transform .6s cubic-bezier(.16,1,.3,1)'; b.style.transform = ''; setTimeout(() => { b.style.transition = '' }, 600) })
+    })
+  }
+
+  /* ── Почта в буфер. */
+  const copy = document.getElementById('copy'), copied = document.getElementById('copied')
+  copy?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(copy.dataset.mail); copied.textContent = 'почта скопирована'; setTimeout(() => { copied.textContent = '' }, 2200) }
+    catch { location.href = 'mailto:' + copy.dataset.mail }
+  })
+
+  const loader = document.querySelector('.loader')
+  const gs = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText
+  /* Без библиотек или при «меньше движения» — статичная страница, всё видно. */
+  if (!gs || !ST || reduce) { loader?.remove(); return }
+  gs.registerPlugin(ST, Split)
+
+  /* ── Плавная прокрутка. */
+  let lenis = null
+  if (window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true })
+    lenis.on('scroll', ST.update)
+    gs.ticker.add((t) => lenis.raf(t * 1000))
+    gs.ticker.lagSmoothing(0)
+    document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href'); const el = id === '#top' ? 0 : document.querySelector(id)
+      if (el !== null) { e.preventDefault(); lenis.scrollTo(el, { duration: 1.6 }) }
+    }))
+  }
+
+  /* ── Заголовки: разбиение на слова/буквы. */
+  const splits = new Map()
+  document.querySelectorAll('[data-split]').forEach((el) => splits.set(el, new Split(el, { type: 'lines,words', linesClass: 'sl', mask: 'lines' })))
+
+  /* ── Загрузка → hero. */
+  const hero = splits.get(document.querySelector('.h-hero'))
+  gs.set(hero.words, { yPercent: 110 })
+  gs.set('.dateline, .hero-sub, .hero-acts > *, .top, .scroll-cue', { opacity: 0, y: 16 })
+  const n = { v: 0 }, ld = document.getElementById('ld')
+  const intro = gs.timeline()
+  intro.to(n, { v: 100, duration: 1.4, ease: 'power3.inOut', onUpdate: () => { ld.textContent = Math.round(n.v) } })
+    .to(loader, { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '+=.08')
+    .to(hero.words, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .045 }, '-=.55')
+    .to('.dateline, .top', { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }, '-=1')
+    .to('.hero-sub, .hero-acts > *, .scroll-cue', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=.8')
+    .add(() => loader.remove())
+
+  /* Hero уходит назад при прокрутке. */
+  gs.to('.h-hero', { yPercent: -18, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
+
+  /* Остальные заголовки — слова снизу по мере появления. */
+  splits.forEach((s, el) => {
+    if (el.classList.contains('h-hero')) return
+    gs.from(s.words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: el, start: 'top 85%' } })
+  })
+  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row').forEach((el) => {
+    gs.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
+  })
+
+  /* ── Окно портала растет до экрана. */
+  if (desktop) {
+    gs.fromTo('.device', { scale: .62, rotateX: 18, y: 40, borderRadius: 28 }, {
+      scale: 1, rotateX: 0, y: 0, borderRadius: 18, ease: 'none',
+      scrollTrigger: { trigger: '.grow', start: 'top top', end: '+=120%', scrub: 1, pin: '.grow-pin' },
+    })
+    gs.set('.grow-pin', { perspective: 1600 })
+  } else {
+    gs.from('.device', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.device', start: 'top 85%' } })
+  }
+
+  /* ── Счетчики. */
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const to = +el.dataset.count, o = { v: 0 }
+    el.textContent = '0'
+    gs.to(o, { v: to, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%' }, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('ru-RU') } })
+  })
+  gs.from('.stat', { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.stats', start: 'top 85%' } })
+
+  /* ── Экраны едут вбок. */
+  if (desktop) {
+    const track = document.querySelector('.hs-track')
+    const dist = () => track.scrollWidth - innerWidth
+    const hs = gs.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.hscroll', start: 'top top', end: () => '+=' + dist(), scrub: 1, pin: '.hs-pin', invalidateOnRefresh: true } })
+    gs.utils.toArray('.slide').forEach((s) => {
+      gs.from(s.querySelector('.s-img'), { scale: .86, rotate: 2, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left right', end: 'center center', scrub: true } })
+      gs.from(s.querySelector('.s-txt'), { opacity: 0, x: 80, ease: 'none', scrollTrigger: { trigger: s, containerAnimation: hs, start: 'left 90%', end: 'left 40%', scrub: true } })
+    })
+  } else {
+    gs.utils.toArray('.slide').forEach((s) => gs.from(s, { y: 60, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 88%' } }))
+  }
+
+  /* ── Телефоны всплывают с параллаксом. */
+  gs.utils.toArray('.phones .ph').forEach((p, i) => {
+    gs.fromTo(p, { y: 160 + i * 70 }, { y: i === 1 ? -48 : 0, ease: 'none', scrollTrigger: { trigger: '.phones', start: 'top bottom', end: 'center center', scrub: 1 } })
+  })
+
+  /* ── Стопка карточек: предыдущая уходит вглубь. */
+  if (desktop) {
+    const cards = gs.utils.toArray('.card')
+    cards.forEach((c, i) => {
+      if (i === cards.length - 1) return
+      gs.to(c, { scale: .9 - (cards.length - i) * .01, opacity: .45, filter: 'blur(2px)', ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 12%', scrub: true } })
+    })
+  }
+  ST.create({ trigger: '.json', start: 'top 80%', onEnter: () => document.querySelector('.json').classList.add('on') })
+
+  /* ── Линия пути рисуется прокруткой. */
+  gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: true } })
+  gs.utils.toArray('.tl-item h3').forEach((h) => gs.from(h, { x: -40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }))
+
+  /* ── Строки стека: едут от прокрутки, наклоняются от скорости. */
+  const rows = gs.utils.toArray('.velo-track')
+  rows.forEach((t, i) => { t.textContent = t.textContent.repeat(4) })
+  const skew = gs.quickTo(rows, 'skewX', { duration: .5, ease: 'power3' })
+  rows.forEach((t, i) => gs.fromTo(t, { xPercent: i ? -40 : 0 }, { xPercent: i ? 0 : -40, ease: 'none', scrollTrigger: { trigger: '.skills', start: 'top bottom', end: 'bottom top', scrub: true } }))
+  ST.create({ trigger: '.skills', start: 'top bottom', end: 'bottom top', onUpdate: (s) => skew(gs.utils.clamp(-12, 12, s.getVelocity() / -260)) })
+
+  /* ── Финальная надпись проявляется буквами снизу. */
+  gs.from('.contact .label', { opacity: 0, y: 20, duration: 1, scrollTrigger: { trigger: '.contact', start: 'top 80%' } })
+
+  addEventListener('load', () => ST.refresh())
+})()

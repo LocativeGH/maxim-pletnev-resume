@@ -16,4 +16,4 @@
 ## Контакты
 
 - Email: maxpletnev.work@gmail.com
-- hh.ru: [Резюме](https://hh.ru/resume/af5bbf5bff0f7845a90039ed1f3439316b5845)
+- hh.ru: [Резюме](https://hh.ru/resume/3a86b61bff11741f5b0039ed1f794b52564e33)
