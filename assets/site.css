@@ -432,3 +432,5 @@ main > section { padding-inline: var(--pad); }
 .edu-row i { font-style: normal; color: var(--ink-3); }
 .exp .tl-item h3 { font-size: clamp(calc(28 * var(--u)), 2.8vw, calc(48 * var(--u))); }
 @media (max-width: 560px) { .edu-row { grid-template-columns: minmax(0, 1fr) auto; } .edu-row span { grid-column: 1 / -1; grid-row: 2; } }
+.reel { overflow: visible; }
+.skills { overflow: visible; }
