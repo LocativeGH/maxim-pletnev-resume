@@ -452,3 +452,4 @@ img { -webkit-user-drag: none; user-drag: none; }
 .reel-row.r2 { margin-left: 0; }
 .reel-row { touch-action: pan-y; }
 main { overflow-x: clip; }
+.reel .lw { will-change: transform; backface-visibility: hidden; }

@@ -161,7 +161,7 @@
     ST.create({ trigger: reel, start: 'top bottom', end: 'bottom top', onUpdate: (st) => { prog = st.progress } })
     const state = rows.map((r, i) => {
       const items = [...r.children]
-      items.forEach((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((im) => { im.alt = ''; im.draggable = false }); r.appendChild(c) })
+      items.forEach((n) => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('img').forEach((im) => { im.alt = ''; im.draggable = false; im.loading = 'eager' }); r.appendChild(c) })
       const st = { r, i, drag: 0, vel: 0, down: false, lastX: 0, lastT: 0, moved: 0, w: 0, skew: gs.quickTo(r.children, 'skewX', { duration: .5, ease: 'power3' }) }
       const measure = () => { const gap = parseFloat(getComputedStyle(r).columnGap) || 0; st.w = r.children[items.length].offsetLeft - r.children[0].offsetLeft || (r.scrollWidth + gap) / 2 }
       measure(); addEventListener('resize', measure); addEventListener('load', measure)
@@ -169,7 +169,7 @@
       r.addEventListener('pointermove', (e) => {
         if (!st.down) return
         const now = performance.now(), dx = e.clientX - st.lastX
-        st.drag += dx; st.moved += Math.abs(dx); st.vel = dx / Math.max(1, now - st.lastT) * 16; st.lastX = e.clientX; st.lastT = now
+        st.drag += dx; st.moved += Math.abs(dx); st.vel = st.vel * .75 + gs.utils.clamp(-60, 60, dx / Math.max(8, now - st.lastT) * 16) * .25; st.lastX = e.clientX; st.lastT = now
       })
       const up = () => { st.down = false; reel.classList.remove('grabbing'); cur.classList.remove('grab') }
       r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up)
@@ -177,6 +177,8 @@
       return st
     })
     reel.addEventListener('dragstart', (e) => e.preventDefault())
+    /* Картинки лент грузим и декодируем заранее, чтобы при первом рывке копии не мигали пустыми. */
+    ST.create({ trigger: reel, start: 'top 250%', once: true, onEnter: () => reel.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.decode?.().catch(() => {}) }) })
     const vw = () => innerWidth / 100
     gs.ticker.add(() => {
       state.forEach((st) => {
@@ -184,7 +186,7 @@
         const base = (st.i ? -30 + 24 * prog : -6 - 30 * prog) * vw()
         const x = st.w ? gs.utils.wrap(-st.w, 0, base + st.drag) : base + st.drag
         st.r.style.transform = `translate3d(${x}px,0,0)`
-        st.skew(gs.utils.clamp(-6, 6, st.vel * -.35))
+        st.skew(gs.utils.clamp(-4, 4, st.vel * -.2))
       })
     })
     if (fine) {
