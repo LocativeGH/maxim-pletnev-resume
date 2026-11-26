@@ -622,3 +622,4 @@ main { overflow-x: clip; }
 }
 @media (min-width: 561px) { .hero-acts { display: inline-grid; grid-template-columns: 1fr 1fr; } .hero-acts .btn { justify-content: center; } }
 @media (min-width: 561px) { .hero-acts { justify-self: start; width: max-content; } }
+@media (max-width: 900px) { .hscroll { margin-top: 56px; } .grow { margin-top: 40px; } }
