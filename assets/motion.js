@@ -70,7 +70,7 @@
         preview.setAttribute('aria-hidden', 'true')
         preview.muted = true
         preview.playsInline = true
-        preview.src = 'assets/motion/' + id + '-preview.mp4'
+        preview.src = 'assets/motion/' + id + '-preview.mp4' + link.search
         preview.addEventListener('playing', () => preview.classList.add('playing'))
         preview.addEventListener('ended', stop)
         link.querySelector('.film-art').append(preview)
