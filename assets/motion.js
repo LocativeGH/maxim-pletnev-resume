@@ -58,32 +58,55 @@
     const id = link.dataset.film
     link.setAttribute('aria-haspopup', 'dialog')
     let preview
+    function preparePreview() {
+      if (!hover.matches || navigator.connection?.saveData || dialog.open || document.hidden) return
+      if (preview) return preview
+      preview = document.createElement('video')
+      preview.setAttribute('aria-hidden', 'true')
+      preview.muted = true
+      preview.playsInline = true
+      preview.preload = 'auto'
+      preview.src = 'assets/motion/' + id + '-preview.mp4?v=45'
+      preview.addEventListener('playing', () => {
+        if (!preview.paused) preview.classList.add('playing')
+      })
+      preview.addEventListener('ended', stop)
+      link.querySelector('.film-art').append(preview)
+      return preview
+    }
     function stop() {
       if (!preview) return
       preview.pause()
       preview.classList.remove('playing')
+      if (preview.currentTime) preview.currentTime = 0
     }
     function startPreview() {
-      if (!hover.matches || navigator.connection?.saveData || dialog.open) return
-      if (!preview) {
-        preview = document.createElement('video')
-        preview.setAttribute('aria-hidden', 'true')
-        preview.muted = true
-        preview.playsInline = true
-        preview.src = 'assets/motion/' + id + '-preview.mp4' + link.search
-        preview.addEventListener('playing', () => preview.classList.add('playing'))
-        preview.addEventListener('ended', stop)
-        link.querySelector('.film-art').append(preview)
-      }
-      preview.currentTime = 0
-      preview.play().catch(stop)
+      const video = preparePreview()
+      if (!video || !video.paused) return
+      video.play().catch(err => {
+        if (err.name !== 'AbortError') stop()
+      })
     }
+    // Готовим ролики на первом экране после отрисовки страницы.
+    function warmPreview() {
+      const rect = link.getBoundingClientRect()
+      if (rect.bottom <= 0 || rect.top >= innerHeight) return
+      if (link.matches(':hover')) startPreview()
+      else preparePreview()
+    }
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) requestAnimationFrame(warmPreview)
+        else stop()
+      })
+      observer.observe(link)
+    } else requestAnimationFrame(warmPreview)
     link.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') startPreview()
     })
-    if (link.matches(':hover')) startPreview()
     link.addEventListener('pointerleave', stop)
-    hover.addEventListener('change', stop)
+    hover.addEventListener('change', () => hover.matches ? warmPreview() : stop())
+    document.addEventListener('visibilitychange', () => document.hidden ? stop() : warmPreview())
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()

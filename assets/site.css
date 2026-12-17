@@ -974,8 +974,8 @@ main { overflow-x: clip; }
 .js .film-art img:not(.ready) { opacity: 0; }
 .film-art img { transition: opacity .16s ease-out; }
 .film-art::after { content: ""; background: linear-gradient(transparent 58%, rgba(3, 5, 14, .78)); }
-.film video { opacity: 0; transition: opacity .32s; }
-.film video.playing { opacity: 1; }
+.film video { opacity: 0; transition: opacity .16s ease-out; }
+.film video.playing { opacity: 1; transition-duration: .1s; }
 .film-play {
   display: grid; place-items: center; width: clamp(48px, 4.8vw, 88px); aspect-ratio: 1;
   background: white; color: var(--ink); border-radius: 50%; transition: transform .45s var(--ease);
@@ -983,6 +983,8 @@ main { overflow-x: clip; }
 .film-play svg { width: 42%; fill: currentColor; }
 .film .mono { font-variant-numeric: tabular-nums; line-height: 1.4; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .film-art picture { transition: scale .4s var(--ease); }
+  .film:hover .film-art picture { scale: 1.035; }
   .film:is(:hover, :focus-visible) .film-play { transform: scale(1.1); }
 }
 .film:active .film-play { transform: scale(.96); }
