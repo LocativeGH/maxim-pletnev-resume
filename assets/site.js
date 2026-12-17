@@ -1,5 +1,30 @@
 (() => {
   const root = document.documentElement
+  // При клонировании ленты браузер начинает загрузку даже для loading="lazy".
+  // Назначаем адреса всей группе только при подходе к ней.
+  function loadGallery(group) {
+    group.querySelectorAll('img[data-src]').forEach(img => {
+      img.loading = 'eager'
+      img.src = img.dataset.src
+      delete img.dataset.src
+      img.decode?.().catch(() => {})
+    })
+  }
+  function prepareGallery(selector, margin) {
+    const groups = document.querySelectorAll(selector)
+    if (!('IntersectionObserver' in window)) return groups.forEach(loadGallery)
+    const nearby = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue
+        nearby.unobserve(target)
+        loadGallery(target)
+      }
+    }, { rootMargin: margin })
+    groups.forEach(group => nearby.observe(group))
+  }
+  prepareGallery('.sky-stills', '0px')
+  prepareGallery('.site-phones, .reel', '600px 0px')
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches
   const desktop = matchMedia('(min-width: 901px)').matches
@@ -322,8 +347,6 @@
       return st
     })
     reel.addEventListener('dragstart', (e) => e.preventDefault())
-    /* Картинки лент грузим и декодируем заранее, чтобы при первом рывке копии не мигали пустыми. */
-    ST.create({ trigger: reel, start: 'top 250%', once: true, onEnter: () => reel.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; im.decode?.().catch(() => {}) }) })
     const vw = () => innerWidth / 100
     gs.ticker.add(() => {
       state.forEach((st) => {
