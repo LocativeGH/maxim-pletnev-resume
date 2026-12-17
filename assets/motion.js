@@ -1,0 +1,126 @@
+(() => {
+  const dialog = document.querySelector('.cinema')
+  if (!dialog?.showModal) return
+
+  const player = dialog.querySelector('video')
+  const error = dialog.querySelector('[role="alert"]')
+  const chapters = dialog.querySelector('.chapters')
+  const hover = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)')
+  const scenes = {
+    trailer: [[0, 'Kaelara'], [7.6, 'Valkyrion'], [22, 'Рейды'], [54.6, 'Arena Copium']],
+    stream: [[0, 'Баннеры'], [24, 'Переходы'], [29, 'Камера и чат'], [80, 'Панели Twitch']]
+  }
+
+  // Local files cannot reliably load external WebVTT tracks.
+  const captions = [
+    [0, 'Каелара. Платформа игровых серверов World of Warcraft.'],
+    [3.8, 'Создай единый аккаунт и выбирай,\nгде начать своё приключение.'],
+    [7.7, 'Например, на Валькирионе,'],
+    [9.5, 'в расширенной версии любимого многими\n«Гнева Короля-лича».'],
+    [12.9, 'Здесь тебя ждёт новая игровая раса Валькира'],
+    [15.4, 'со своим уникальным классом Вершительницей,'],
+    [18.1, 'а также два класса из будущих дополнений —\nмонах и охотник на демонов.'],
+    [22.8, 'Испытай свои силы в Изумрудном Кошмаре\nс ключами до плюс двадцать пятого.'],
+    [27.2, 'Собери рейд и брось вызов Одину\nв Чертогах Доблести.'],
+    [31.3, 'А вместе с гильдией преврати небольшой лагерь\nв неприступную крепость.'],
+    [36.5, 'И поборись за первенство на Валькирионе.'],
+    [39, 'На кону миллион рублей!'],
+    [41.5, 'Стань первым игроком на сервере,\nдостигшим восьмидесятого уровня,'],
+    [45, 'и забери пятьдесят тысяч рублей.'],
+    [47.8, 'Но и на восьмидесятом уровне\nпрокачка не заканчивается.'],
+    [51.2, 'Развивай Парагон,\nусиливая характеристики своего героя.'],
+    [54.7, 'А для любителей PvP на Каеларе\nесть отдельный проект — Арена Копиум.'],
+    [59.6, 'Здесь ты начинаешь сразу с восьмидесятого уровня.'],
+    [62.5, 'Выбирай любую расу и класс,\nа напарников для арены игра найдёт сама.'],
+    [67.1, 'Один аккаунт. Множество миров.'],
+    [69.6, 'Выбирай свой на kaelara.one.']
+  ]
+
+  function addCaptions() {
+    const track = document.createElement('track')
+    track.kind = 'captions'
+    track.label = 'Русский'
+    track.srclang = 'ru'
+    const stamp = seconds => new Date(Math.round(seconds * 1000)).toISOString().slice(11, 23)
+    const cues = captions.map(([time, text], i) =>
+      stamp(time) + ' --> ' + stamp(captions[i + 1]?.[0] ?? 72.2) + '\n' + text)
+    track.src = 'data:text/vtt;charset=utf-8,' + encodeURIComponent('WEBVTT\n\n' + cues.join('\n\n') + '\n')
+    player.append(track)
+  }
+
+  function play() {
+    player.play().catch(() => {
+      if (dialog.open && !player.error) player.focus()
+    })
+  }
+
+  for (const link of document.querySelectorAll('.film')) {
+    const id = link.dataset.film
+    link.setAttribute('aria-haspopup', 'dialog')
+    let preview
+    function stop() {
+      if (!preview) return
+      preview.pause()
+      preview.classList.remove('playing')
+    }
+    link.addEventListener('pointerenter', event => {
+      if (!hover.matches || event.pointerType !== 'mouse' || navigator.connection?.saveData || dialog.open) return
+      if (!preview) {
+        preview = document.createElement('video')
+        preview.setAttribute('aria-hidden', 'true')
+        preview.muted = true
+        preview.playsInline = true
+        preview.src = 'assets/motion/' + id + '-preview.mp4'
+        preview.addEventListener('playing', () => preview.classList.add('playing'))
+        preview.addEventListener('ended', stop)
+        link.querySelector('.film-art').append(preview)
+      }
+      preview.currentTime = 0
+      preview.play().catch(stop)
+    })
+    link.addEventListener('pointerleave', stop)
+    hover.addEventListener('change', stop)
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      stop()
+      const title = link.nextElementSibling.textContent
+      dialog.querySelector('h3').textContent = title
+      error.hidden = true
+      error.querySelector('a').href = link.href
+      player.poster = link.querySelector('img').src
+      player.src = link.href
+      if (id === 'trailer') addCaptions()
+      chapters.replaceChildren(...scenes[id].map(([time, name]) => {
+        const button = document.createElement('button')
+        button.type = 'button'
+        const stamp = document.createElement('span')
+        stamp.className = 'mono'
+        stamp.textContent = new Date(time * 1000).toISOString().slice(14, 19)
+        button.append(stamp, name)
+        button.onclick = () => {
+          player.currentTime = time
+          play()
+        }
+        return button
+      }))
+      dialog.showModal()
+      play()
+    })
+  }
+
+  player.addEventListener('error', () => {
+    if (dialog.open) error.hidden = false
+  })
+  dialog.querySelector('button').onclick = () => dialog.close()
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close()
+  })
+  dialog.addEventListener('close', () => {
+    player.pause()
+    player.replaceChildren()
+    player.removeAttribute('src')
+    player.removeAttribute('poster')
+    player.load()
+  })
+})()

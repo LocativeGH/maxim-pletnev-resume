@@ -15,56 +15,117 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f1f6">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d0b14'/%3E%3Ctext x='16' y='21.5' font-family='Arial Black,sans-serif' font-size='13' font-weight='900' fill='white' text-anchor='middle'%3EМП%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.replace('no-js', 'js')</script>
+<script>
+  (() => {
+    const classes = document.documentElement.classList
+    classes.replace('no-js', 'js')
+    if (!document.fonts) return
+
+    // Запускаем анимацию с окончательными метриками. Поздняя загрузка не меняет шрифт.
+    classes.add('type-pending')
+    function finish(ready) {
+      if (!classes.contains('type-pending')) return
+      clearTimeout(limit)
+      classes.toggle('type-fallback', !ready)
+      classes.replace('type-pending', 'intro-ready')
+      // Пока браузер готовит первый кадр, время анимации не идёт.
+      if (!window.PerformanceObserver?.supportedEntryTypes?.includes('paint')) {
+        requestAnimationFrame(() => requestAnimationFrame(() => classes.remove('intro-ready')))
+        return
+      }
+      const start = () => {
+        observer.disconnect()
+        clearTimeout(safety)
+        classes.remove('intro-ready')
+      }
+      const observer = new PerformanceObserver(start)
+      const safety = setTimeout(start, 600)
+      observer.observe({ type: 'paint', buffered: true })
+    }
+    const limit = setTimeout(() => finish(false), 240)
+    Promise.all([
+      document.fonts.load('600 16px Onest', 'Моушн-дизайн'),
+      document.fonts.load('400 14px "JetBrains Mono"', 'Без звука 01:42')
+    ]).then(faces => finish(faces.every(list => list.length)), () => finish(false))
+  })()
+</script>
 </head>
 <body>
-
-<!-- Загрузка: счетчик и шторка -->
-<div class="loader" aria-hidden="true">
-  <div class="loader-n"><span id="ld">0</span></div>
-  <div class="loader-name">Максим Плетнев</div>
-</div>
 
 <canvas class="aurora" aria-hidden="true"></canvas>
 <div class="cursor" aria-hidden="true"><span></span><b>Тяни</b></div>
 
 <header class="top">
-  <a class="brand" href="#top" aria-label="В начало">Максим Плетнев</a>
+  <a class="brand" href="#top" aria-label="В начало">Максим Плетнев<span>Fullstack AI-разработчик</span></a>
   <nav aria-label="Разделы">
-    <a href="#case">Портал</a>
+    <a href="#motion">Моушн-дизайн</a>
     <a href="#site">Сайт</a>
-      <a href="#work">Проекты</a>
+    <a href="#case">Портал</a>
+    <a href="#work">Проекты</a>
     <a href="#exp">Опыт</a>
     <a href="#contact" class="pill">Связаться</a>
   </nav>
 </header>
 
 <main id="top">
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-stage" aria-hidden="true">
-      <div class="hs-win"><div class="bar"><i></i><i></i><i></i><u>portal.avtoapp.ru</u></div><img src="assets/p-kb.webp" alt="" width="1920" height="1080"></div>
-      <div class="hs-win hs-site"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-home.webp" alt="" width="1920" height="1080"></div>
-      <div class="ph hs-ph"><div class="scr"><img src="assets/m-course.webp" alt=""></div></div>
-      <div class="hs-chip c1"><b>3 недели</b> от первой строки до продакшена</div>
-      <div class="hs-chip c2"><b>2 продукта</b> в продакшене, оба в одиночку</div>
+  <section class="motion" id="motion" aria-labelledby="motion-heading">
+    <h1 class="h-hero" id="motion-heading"><em><span>Моушн-дизайн</span></em> <span><span>и&nbsp;разработка</span></span></h1>
+    <div class="films">
+      <article>
+        <a class="film" href="assets/motion/trailer.mp4" data-film="trailer" aria-label="Смотреть трейлер Kaelara, 1 минута 13 секунд">
+          <span class="film-art"><img src="assets/motion/trailer.webp" alt="" width="1440" height="810" fetchpriority="high"></span>
+          <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.7a1.5 1.5 0 0 1 2.3-1.3l12 7.3a1.5 1.5 0 0 1 0 2.6l-12 7.3A1.5 1.5 0 0 1 6 19.3Z"/></svg></span>
+          <span class="mono" aria-hidden="true">01:13</span>
+        </a>
+        <h2>Трейлер Kaelara</h2>
+        <p>Сам написал сценарий, озвучил трейлер, сделал весь видеоряд и&nbsp;саунд-дизайн.</p>
+      </article>
+      <article>
+        <a class="film" href="assets/motion/stream.mp4" data-film="stream" aria-label="Смотреть оформление стримов, 1 минута 42 секунды, без звука">
+          <span class="film-art"><img src="assets/motion/stream.webp" alt="" width="1440" height="810" fetchpriority="high"></span>
+          <span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.7a1.5 1.5 0 0 1 2.3-1.3l12 7.3a1.5 1.5 0 0 1 0 2.6l-12 7.3A1.5 1.5 0 0 1 6 19.3Z"/></svg></span>
+          <span class="mono" aria-hidden="true">Без звука · 01:42</span>
+        </a>
+        <h2>Оформление стримов</h2>
+        <p>Заставки, переходы, рамки для камеры и панели Twitch для Kaelara.</p>
+      </article>
     </div>
-    <h1 class="h-hero" data-split>Делаю полноценные продукты от&nbsp;идеи до&nbsp;<em>продакшена</em></h1>
-    <div class="hero-foot">
-      <p class="hero-sub">Я Максим, fullstack AI-разработчик. В одиночку сделал для AvtoApp два продукта: сайт avtoapp.ru, который приносит компании клиентов и выручку, и корпоративный портал, который упрощает работу сотрудникам. А ещё AI-сервис, который сам принимает входящие заявки, проверяет их и назначает исполнителей в CRM.</p>
-      <div class="hero-acts">
-        <a class="btn line magnetic" href="#case"><span>Смотреть кейсы</span></a>
-        <a class="btn dark magnetic" href="https://t.me/dxppelganger" target="_blank" rel="noopener"><span>Написать в Telegram</span></a>
+    <nav class="hero-cases" aria-label="Разработка">
+      <a href="#site"><b>Сайт<span> avtoapp.ru</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+      <a href="#case"><b>Портал<span> AvtoApp</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+      <a href="#work"><b>AI-автоматизация<span> заявок</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+    </nav>
+    <dialog class="cinema" aria-labelledby="film-title" data-lenis-prevent>
+      <div class="cinema-bar">
+        <h3 id="film-title"></h3>
+        <button type="button" aria-label="Закрыть видео" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       </div>
-      <nav class="hero-cases" aria-label="Кейсы">
-        <a href="#case"><b>Портал AvtoApp</b><span>Подсказки во время звонка, инструкции и обучение</span></a>
-        <a href="#site"><b>Сайт avtoapp.ru</b><span>Каталог услуг для водителей и страницы для партнёров</span></a>
-        <a href="#work"><b>AI-автоматизация заявок</b><span>От письма до назначенного исполнителя</span></a>
-      </nav>
+      <video controls playsinline preload="none" aria-labelledby="film-title"></video>
+      <p role="alert" hidden>Не удалось загрузить видео. <a>Открыть MP4</a></p>
+      <div class="chapters" role="group" aria-label="Перейти к фрагменту"></div>
+    </dialog>
+  </section>
+
+  <!-- Сайт avtoapp.ru -->
+  <section class="site" id="site">
+    <div class="site-intro">
+      <div class="ci-main">
+        <div class="mono label">Веб-разработка · AvtoApp · 2026</div>
+        <h2 class="h2" data-split>Сайт avtoapp.ru для водителей и&nbsp;партнёров</h2>
+        <p class="lead">На сайте 23 услуги. Водитель может подобрать шины, найти эвакуатор, посмотреть туры или узнать, как получить юридическую помощь. Для автопарков и партнёров есть отдельные страницы.</p>
+        <p class="lead">Сам продумал структуру и сценарии, нарисовал дизайн, написал фронтенд на Next.js и бэкенд.</p>
+        <div class="roles"><span class="mono">Моя работа</span><span>Структура и сценарии</span><span>UX/UI-дизайн</span><span>Фронтенд на Next.js</span><span>Бэкенд</span><span>Мобильная вёрстка</span></div>
+      </div>
+      <div class="site-phones" aria-hidden="true">
+        <div class="ph"><div class="scr"><img src="assets/lm-services.webp" alt="" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img src="assets/lm-home.webp" alt="" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img src="assets/lm-tires.webp" alt="" loading="lazy"></div></div>
+      </div>
+    </div>
+    <div class="reel" aria-label="Галерея страниц avtoapp.ru">
+      <div class="reel-row"><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-home.webp" alt="Главная avtoapp.ru" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-services.webp" alt="Каталог услуг" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-tires.webp" alt="Подбор шин" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-jurist.webp" alt="Юридическая помощь" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-how-it-works.webp" alt="Как это работает" loading="lazy" draggable="false" width="1920" height="1080"></div></div>
+      <div class="reel-row r2"><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-travel.webp" alt="Туры" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-about.webp" alt="О приложении" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-partners.webp" alt="Для партнёров" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-map.webp" alt="Карта партнёров" loading="lazy" draggable="false" width="1920" height="1080"></div></div>
     </div>
   </section>
 
@@ -72,8 +133,8 @@
   <section class="case" id="case">
     <div class="case-intro">
       <div class="ci-main">
-        <div class="mono label">Главный кейс · AvtoApp · 2026</div>
-        <h2 class="h2" data-split>Корпоративный портал, который я сделал один</h2>
+        <div class="mono label">Внутренний сервис · AvtoApp · 2026</div>
+        <h2 class="h2" data-split>Портал для сотрудников AvtoApp</h2>
         <p class="lead">Пока клиент на линии, сотрудник может уточнить, какую услугу предложить и кому передать запрос. Между звонками здесь же можно пройти курс или найти инструкцию. У новичков есть свой план на первые дни.</p>
         <p class="lead">Сам изучил работу сотрудников, продумал архитектуру, нарисовал интерфейсы, написал фронтенд на React и TypeScript и бэкенд базы знаний.</p>
       </div>
@@ -135,28 +196,6 @@
         <div class="ph"><div class="scr"><img src="assets/m-course.webp" alt="Портал на телефоне: курс" loading="lazy"></div></div>
         <div class="ph"><div class="scr"><img src="assets/m-assist.webp" alt="Портал на телефоне: помощник" loading="lazy"></div></div>
       </div>
-    </div>
-  </section>
-
-  <!-- Второй кейс: сайт avtoapp.ru -->
-  <section class="site" id="site">
-    <div class="site-intro">
-      <div class="ci-main">
-        <div class="mono label">Второй кейс · avtoapp.ru · 2026</div>
-        <h2 class="h2" data-split>Сайт avtoapp.ru, который я&nbsp;тоже сделал один</h2>
-        <p class="lead">На сайте 23 услуги. Водитель может подобрать шины, найти эвакуатор, посмотреть туры или узнать, как получить юридическую помощь. Для автопарков и партнёров есть отдельные страницы.</p>
-        <p class="lead">Сам продумал структуру и сценарии, нарисовал дизайн, написал фронтенд на Next.js и бэкенд.</p>
-        <div class="roles"><span class="mono">Моя работа</span><span>Структура и сценарии</span><span>UX/UI-дизайн</span><span>Фронтенд на Next.js</span><span>Бэкенд</span><span>Мобильная вёрстка</span></div>
-      </div>
-      <div class="site-phones" aria-hidden="true">
-        <div class="ph"><div class="scr"><img src="assets/lm-services.webp" alt="" loading="lazy"></div></div>
-        <div class="ph"><div class="scr"><img src="assets/lm-home.webp" alt="" loading="lazy"></div></div>
-        <div class="ph"><div class="scr"><img src="assets/lm-tires.webp" alt="" loading="lazy"></div></div>
-      </div>
-    </div>
-    <div class="reel" aria-label="Галерея страниц avtoapp.ru">
-      <div class="reel-row"><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-home.webp" alt="Главная avtoapp.ru" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-services.webp" alt="Каталог услуг" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-tires.webp" alt="Подбор шин" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-jurist.webp" alt="Юридическая помощь" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-how-it-works.webp" alt="Как это работает" loading="lazy" draggable="false" width="1920" height="1080"></div></div>
-      <div class="reel-row r2"><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-travel.webp" alt="Туры" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-about.webp" alt="О приложении" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-partners.webp" alt="Для партнёров" loading="lazy" draggable="false" width="1920" height="1080"></div><div class="lw"><div class="bar"><i></i><i></i><i></i><u>avtoapp.ru</u></div><img src="assets/l-map.webp" alt="Карта партнёров" loading="lazy" draggable="false" width="1920" height="1080"></div></div>
     </div>
   </section>
 
@@ -225,51 +264,40 @@
   </section>
 
   <!-- Опыт -->
-  <section class="exp" id="exp">
-    <div class="exp-grid">
-      <div class="exp-side">
-        <h2 class="h2" data-split>От логистики к&nbsp;разработке</h2>
-        <p class="lead">За два года в AvtoApp прошёл путь от логиста до бизнес-аналитика и разработчика. Сам работал с заявками в CRM, следил за статусами и разбирал споры с подрядчиками. Поэтому понимаю процессы не по ТЗ, а по реальной работе.</p>
-        <div class="path"><span>Логист</span><span>Руководитель отдела</span><span>Бизнес-аналитик</span><span class="on">Разработка</span></div>
+  <section class="exp" id="exp" aria-labelledby="career-heading">
+    <div class="career-head">
+      <div>
+        <p class="mono career-date">AvtoApp · 2024 — сейчас</p>
+        <h2 class="h2" id="career-heading"><span>От логистики</span> <span>до разработки</span></h2>
       </div>
-    <div class="tl">
-      <div class="tl-line"><i></i></div>
-      <div class="tl-item">
-        <div class="mono when">Июль 2025 — сейчас · AvtoApp</div>
-        <h3>Бизнес-аналитик и&nbsp;разработчик</h3>
-        <ul>
-          <li>Спроектировал и запустил корпоративный портал и сайт avtoapp.ru: сценарии, дизайн, фронтенд и бэкенд.</li>
-          <li>Разобрал юнит-экономику направления «Эвакуация и техпомощь» и вывел его на маржинальность 15–20% без потери SLA.</li>
-          <li>Настроил контроль качества и мониторинг SLA для крупных заказчиков: MAJOR, РЕСО-Гарантия, АльфаСтрахование.</li>
-          <li>Собрал модель B2B-интеграции AvtoApp × Колесо.ру: запись, заявка, счёт, оплата, взаиморасчёты и вопросы к API.</li>
-          <li>Нашёл, почему дашборд завышал выручку: цена бралась из устаревшего поля. Помог исправить расчёт.</li>
-          <li>Переделал историю заявки в CRM: вместо технического лога лента «было, стало», где необычные правки подсвечены.</li>
-          <li>Довожу ТЗ до кликабельных прототипов в Claude Code и передаю разработчикам на ревью в GitLab.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="mono when">Май 2024 — июль 2025 · AvtoApp</div>
-        <h3>Руководитель отдела</h3>
-        <ul>
-          <li>Ввёл KPI и аналитику по заказам: руководство стало видеть, как работает направление.</li>
-          <li>Разбирал проблемные заявки, ошибки в процессах и споры с подрядчиками.</li>
-          <li>Тестировал CRM и показывал команде, где путаются статусы и что мешает работе.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="mono when">Январь — май 2024 · AvtoApp</div>
-        <h3>Логист</h3>
-        <ul>
-          <li>Описал процессы «как есть» и нашёл узкие места в работе диспетчеров с подрядчиками. На моих предложениях строилась реформа направления.</li>
-        </ul>
-      </div>
-      <div class="edu">
-        <div class="mono when">Образование</div>
-        <div class="edu-row"><b>МГОК</b><span>Сетевое и системное администрирование. Среднее специальное образование.</span><i class="mono">2021</i></div>
-        <div class="edu-row"><b>Астра-Телеком</b><span>Практика по системному администрированию. Работал с Windows Server, Active Directory и сетями.</span><i class="mono">2020</i></div>
-      </div>
+      <p class="career-story">В 2024 году я пришёл в AvtoApp логистом. Через несколько месяцев возглавил отдел, а затем перешёл в бизнес-аналитику и разработку. Сейчас сам проектирую интерфейсы, пишу код и запускаю продукты для сотрудников и клиентов компании.</p>
+      <a class="btn line career-resume" href="https://hh.ru/resume/3a86b61bff11741f5b0039ed1f794b52564e33" target="_blank" rel="noopener">
+        <span>Подробное резюме на hh.ru</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
+      </a>
     </div>
-    </div>
+
+    <ol class="career-path" aria-label="Этапы карьеры в AvtoApp">
+      <li><span>Логист</span><i aria-hidden="true"></i></li>
+      <li><span>Руководитель отдела</span><i aria-hidden="true"></i></li>
+      <li><span>Бизнес-аналитик</span><i aria-hidden="true"></i></li>
+      <li><span>Разработчик</span></li>
+    </ol>
+
+    <dl class="career-results">
+      <div>
+        <dt><strong>3</strong> <span>недели</span></dt>
+        <dd>От первой строки кода до&nbsp;запуска корпоративного портала</dd>
+      </div>
+      <div>
+        <dt><strong>2</strong> <span>продукта</span></dt>
+        <dd>Сам разработал сайт avtoapp.ru и&nbsp;портал для сотрудников</dd>
+      </div>
+      <div>
+        <dt><strong>15–20</strong><span>%</span></dt>
+        <dd>Маржинальность направления «Эвакуация и&nbsp;техпомощь»</dd>
+      </div>
+    </dl>
   </section>
 
   <!-- Стек: строка с наклоном от скорости прокрутки -->
@@ -295,6 +323,7 @@
   <span>Максим Плетнев, 2026</span>
 </footer>
 
+<script src="assets/motion.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>

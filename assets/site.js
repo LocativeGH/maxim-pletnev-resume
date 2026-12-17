@@ -36,10 +36,27 @@
   /* ── Курсор и магнитные кнопки. */
   const cur = document.querySelector('.cursor')
   if (fine && !reduce) {
-    let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy
-    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; mx = e.clientX / innerWidth; my = e.clientY / innerHeight })
-    const loop = () => { cx += (tx - cx) * .2; cy += (ty - cy) * .2; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop) }
-    loop()
+    let cx, cy, tx, ty, frame
+    const loop = () => {
+      cx += (tx - cx) * .2
+      cy += (ty - cy) * .2
+      cur.style.transform = `translate(${cx}px,${cy}px)`
+      frame = requestAnimationFrame(loop)
+    }
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX; ty = e.clientY
+      mx = tx / innerWidth; my = ty / innerHeight
+      if (frame == null) {
+        cx = tx; cy = ty
+        loop()
+        cur.classList.add('visible')
+      }
+    })
+    root.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame)
+      frame = null
+      cur.classList.remove('visible')
+    })
     document.querySelectorAll('a, button').forEach((el) => {
       el.addEventListener('pointerenter', () => cur.classList.add('big'))
       el.addEventListener('pointerleave', () => cur.classList.remove('big'))
@@ -57,10 +74,37 @@
     catch { location.href = 'mailto:' + copy.dataset.mail }
   })
 
-  const loader = document.querySelector('.loader')
+  // Отдельный запуск для каждого ряда, в том числе при переходе по #exp.
+  const career = document.querySelector('#exp')
+  if (career && !reduce && 'IntersectionObserver' in window) {
+    const rows = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const row = entry.target.closest('.career-head') || entry.target
+        row.classList.replace('waiting', 'entered')
+        rows.unobserve(entry.target)
+      }
+    }, { rootMargin: '0px 0px -6% 0px' })
+
+    for (const number of career.querySelectorAll('strong')) {
+      number.parentElement.setAttribute('aria-label', number.parentElement.textContent)
+      number.replaceChildren(...Array.from(number.textContent, (digit, index) => {
+        const span = document.createElement('span')
+        span.setAttribute('aria-hidden', 'true')
+        span.textContent = digit
+        span.style.setProperty('--digit', index)
+        return span
+      }))
+    }
+    for (const row of career.querySelectorAll('.career-head, .career-path, .career-results')) {
+      row.classList.add('waiting')
+      rows.observe(row.classList.contains('career-head') ? row.firstElementChild : row)
+    }
+  }
+
   const gs = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText
   /* Без библиотек или при «меньше движения» — статичная страница, всё видно. */
-  if (!gs || !ST || reduce) { loader?.remove(); return }
+  if (!gs || !ST || reduce) return
   gs.registerPlugin(ST, Split)
 
   /* ── Плавная прокрутка. */
@@ -80,45 +124,11 @@
   const splits = new Map()
   document.querySelectorAll('[data-split]').forEach((el) => splits.set(el, new Split(el, { type: 'lines,words', linesClass: 'sl', mask: 'lines' })))
 
-  /* ── Загрузка → hero. */
-  const hero = splits.get(document.querySelector('.h-hero'))
-  gs.set(hero.words, { yPercent: 110 })
-  gs.set('.hero-sub, .hero-acts > *, .hero-cases a, .top', { opacity: 0, y: 16 })
-  const n = { v: 0 }, ld = document.getElementById('ld')
-  const intro = gs.timeline()
-  intro.to(n, { v: 100, duration: 1.4, ease: 'power3.inOut', onUpdate: () => { ld.textContent = Math.round(n.v) } })
-    .to(loader, { yPercent: -100, duration: 1.05, ease: 'expo.inOut' }, '+=.08')
-    .to(hero.words, { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .045 }, '-=.55')
-    .to('.top', { opacity: 1, y: 0, duration: .9, ease: 'power3.out' }, '-=1')
-    .to('.hero-sub, .hero-acts > *, .hero-cases a', { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=.8')
-    .add(() => loader.remove())
-
-  /* Сцена hero: появляется после заголовка, наклоняется за курсором, уезжает при прокрутке. */
-  const stageEl = document.querySelector('.hero-stage')
-  if (stageEl && getComputedStyle(stageEl).display !== 'none') {
-    gs.set('.hs-win, .hs-ph, .hs-chip', { opacity: 0, y: 70 })
-    intro.to('.hs-win', { opacity: 1, y: 0, duration: 1.5, ease: 'expo.out', stagger: .16 }, '-=1.1')
-      .to('.hs-ph', { opacity: 1, y: 0, duration: 1.4, ease: 'expo.out' }, '-=1.2')
-      .to('.hs-chip', { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: .12 }, '-=1.1')
-    gs.to('.hs-site', { yPercent: -26, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-    gs.to('.hs-win:not(.hs-site)', { yPercent: -14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-    gs.to('.hs-ph', { yPercent: -40, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-    if (fine) {
-      const rx = gs.quickTo(stageEl, 'rotationX', { duration: .9, ease: 'power3' }), ry = gs.quickTo(stageEl, 'rotationY', { duration: .9, ease: 'power3' })
-      addEventListener('pointermove', (e) => { ry((e.clientX / innerWidth - .5) * 10); rx((e.clientY / innerHeight - .5) * -8) })
-      gs.utils.toArray('.hs-chip').forEach((c, i) => gs.to(c, { y: i ? 10 : -10, duration: 3 + i, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 2.6 }))
-    }
-  }
-
-  /* Hero уходит назад при прокрутке. */
-  gs.to('.h-hero, .hero-foot', { yPercent: -18, opacity: .15, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } })
-
   /* Остальные заголовки — слова снизу по мере появления. */
   splits.forEach((s, el) => {
-    if (el.classList.contains('h-hero')) return
     gs.from(s.words, { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: el, start: 'top 85%' } })
   })
-  gs.utils.toArray('.lead, .roles, .label, .tl-item ul, .path, .c-row, .m-txt').forEach((el) => {
+  gs.utils.toArray('.lead, .roles, .label, .c-row, .m-txt').forEach((el) => {
     gs.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
   })
 
@@ -246,13 +256,6 @@
       ST.create({ trigger: aiw, start: 'top 80%', once: true, onEnter: () => show(0) })
     }
   }
-
-  /* ── Линия пути рисуется прокруткой. */
-  const tl = document.querySelector('.tl'), tlLast = [...tl.querySelectorAll('.tl-item')].pop()
-  const fitLine = () => { tl.querySelector('.tl-line').style.height = tlLast.offsetTop + 'px' }
-  fitLine(); addEventListener('resize', fitLine); addEventListener('load', fitLine); document.fonts?.ready.then(fitLine)
-  gs.to('.tl-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 70%', scrub: .8 } })
-  gs.utils.toArray('.tl-item h3').forEach((h) => gs.from(h, { x: -40, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } }))
 
   /* ── Строки стека: бегут сами медленно и бесконечно. Прокрутка плавно разгоняет и чуть наклоняет,
      после остановки скорость и наклон затухают за ~1 с, без рывка. */
