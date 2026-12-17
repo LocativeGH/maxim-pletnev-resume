@@ -63,8 +63,8 @@
       preview.pause()
       preview.classList.remove('playing')
     }
-    link.addEventListener('pointerenter', event => {
-      if (!hover.matches || event.pointerType !== 'mouse' || navigator.connection?.saveData || dialog.open) return
+    function startPreview() {
+      if (!hover.matches || navigator.connection?.saveData || dialog.open) return
       if (!preview) {
         preview = document.createElement('video')
         preview.setAttribute('aria-hidden', 'true')
@@ -77,7 +77,11 @@
       }
       preview.currentTime = 0
       preview.play().catch(stop)
+    }
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') startPreview()
     })
+    if (link.matches(':hover')) startPreview()
     link.addEventListener('pointerleave', stop)
     hover.addEventListener('change', stop)
     link.addEventListener('click', event => {
@@ -88,7 +92,8 @@
       dialog.querySelector('h3').textContent = title
       error.hidden = true
       error.querySelector('a').href = link.href
-      player.poster = link.querySelector('img').src
+      const poster = link.querySelector('img')
+      player.poster = poster.currentSrc || poster.src
       player.src = link.href
       if (id === 'trailer') addCaptions()
       chapters.replaceChildren(...scenes[id].map(([time, name]) => {
