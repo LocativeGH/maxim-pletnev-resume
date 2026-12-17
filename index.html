@@ -60,7 +60,8 @@
   <a class="brand" href="#top" aria-label="В начало">Максим Плетнев<span>Fullstack AI-разработчик</span></a>
   <nav aria-label="Разделы">
     <a href="#motion">Моушн-дизайн</a>
-    <a href="#site">Сайт</a>
+    <a href="#skydee">Skydee</a>
+    <a href="#site">AvtoApp</a>
     <a href="#case">Портал</a>
     <a href="#work">Проекты</a>
     <a href="#exp">Опыт</a>
@@ -79,7 +80,7 @@
           <span class="mono" aria-hidden="true">01:13</span>
         </a>
         <h2>Трейлер Kaelara</h2>
-        <p>Сам написал сценарий, озвучил трейлер, сделал весь видеоряд и&nbsp;саунд-дизайн.</p>
+        <p>Сценарий, озвучка, видеоряд и&nbsp;саунд-дизайн.</p>
       </article>
       <article>
         <a class="film" href="assets/motion/stream.mp4" data-film="stream" aria-label="Смотреть оформление стримов, 1 минута 42 секунды, без звука">
@@ -92,9 +93,10 @@
       </article>
     </div>
     <nav class="hero-cases" aria-label="Разработка">
-      <a href="#site"><b>Сайт<span> avtoapp.ru</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+      <a href="#skydee"><b>Skydee<span>.ru</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+      <a href="#site"><b>AvtoApp<span>.ru</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
       <a href="#case"><b>Портал<span> AvtoApp</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
-      <a href="#work"><b>AI-автоматизация<span> заявок</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
+      <a href="#work" aria-label="AI-автоматизация заявок"><b>AI<span>-автоматизация</span><small>-заявки</small></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
     </nav>
     <dialog class="cinema" aria-labelledby="film-title" data-lenis-prevent>
       <div class="cinema-bar">
@@ -107,6 +109,51 @@
     </dialog>
   </section>
 
+  <section class="skydee" id="skydee" aria-labelledby="skydee-title">
+    <div class="skydee-copy">
+      <h2 class="h2" data-split id="skydee-title">Skydee</h2>
+      <p class="lead">Запустил сайт сервера World of Warcraft. Спроектировал интерфейс, создал анимацию, написал фронтенд и&nbsp;бэкенд.</p>
+      <a class="btn dark magnetic" href="https://skydee.ru/" target="_blank" rel="noopener"><span><span class="sky-open">Открыть </span>skydee.ru ↗</span></a>
+    </div>
+    <div class="skydee-gallery" data-view="cover">
+      <div class="skydee-stage">
+        <video class="sky-land" aria-hidden="true" muted playsinline loop preload="none" poster="assets/skydee/landscape.webp" src="assets/skydee/landscape.mp4"></video>
+        <div class="sky-crest" aria-hidden="true"><img src="assets/skydee/crest.webp" loading="lazy" width="960" height="467" alt=""></div>
+        <div class="sky-show" id="sky-about" inert>
+          <div class="sky-scenes" role="group" aria-label="Сцены ролика">
+            <button type="button" data-time="0"><span>01</span>Заставка</button>
+            <button type="button" data-time="2.55"><span>02</span>Идея проекта</button>
+            <button type="button" data-time="8.25"><span>03</span>Путь престижа</button>
+            <button type="button" data-time="11.75"><span>04</span>Вознесение</button>
+          </div>
+          <video class="sky-tour" src="assets/skydee/about.mp4" aria-label="Анимация страницы «О проекте» на skydee.ru, без звука" muted playsinline preload="none"></video>
+        </div>
+        <div class="sky-stills" inert>
+          <div class="skydee-screens" aria-live="polite">
+            <img id="sky-home" src="assets/skydee/home.webp" width="1600" height="900" loading="lazy" alt="Главная Skydee">
+            <img id="sky-features" src="assets/skydee/features.webp" width="1600" height="900" loading="lazy" aria-hidden="true" alt="Как уровень противников меняется вместе с уровнем героя">
+            <img id="sky-news" src="assets/skydee/news.webp" width="1600" height="900" loading="lazy" aria-hidden="true" alt="Новости Skydee и описания обновлений">
+            <img id="sky-stats" src="assets/skydee/stats.webp" width="1600" height="900" loading="lazy" aria-hidden="true" alt="Рейтинг игроков с портретами персонажей и фильтрами по классам">
+          </div>
+          <img class="skydee-phone" src="assets/skydee/mobile.webp" width="780" height="1688" loading="lazy" alt="Мобильная версия главной Skydee">
+        </div>
+      </div>
+      <div class="sky-tools">
+        <div class="skydee-switch" role="group" aria-label="Экраны сайта Skydee" hidden>
+          <button type="button" class="sky-play" aria-label="Смотреть ролик о Skydee" aria-controls="sky-about">
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="1"/><path d="M17 13.5v17L31 22z"/><path d="M15 14h5v16h-5zm9 0h5v16h-5z"/></svg>
+          </button>
+          <button type="button" aria-controls="sky-about" aria-pressed="true">О проекте</button>
+          <button type="button" aria-controls="sky-home" aria-pressed="false">Главная</button>
+          <button type="button" aria-controls="sky-features" aria-pressed="false"><span>Механики</span><span>Игра</span></button>
+          <button type="button" aria-controls="sky-news" aria-pressed="false">Новости</button>
+          <button type="button" aria-controls="sky-stats" aria-pressed="false">Статистика</button>
+        </div>
+        <a href="https://skydee.ru/about/" target="_blank" rel="noopener">Страница «О проекте» ↗</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Сайт avtoapp.ru -->
   <section class="site" id="site">
     <div class="site-intro">
@@ -114,7 +161,6 @@
         <div class="mono label">Веб-разработка · AvtoApp · 2026</div>
         <h2 class="h2" data-split>Сайт avtoapp.ru для водителей и&nbsp;партнёров</h2>
         <p class="lead">На сайте 23 услуги. Водитель может подобрать шины, найти эвакуатор, посмотреть туры или узнать, как получить юридическую помощь. Для автопарков и партнёров есть отдельные страницы.</p>
-        <p class="lead">Сам продумал структуру и сценарии, нарисовал дизайн, написал фронтенд на Next.js и бэкенд.</p>
         <div class="roles"><span class="mono">Моя работа</span><span>Структура и сценарии</span><span>UX/UI-дизайн</span><span>Фронтенд на Next.js</span><span>Бэкенд</span><span>Мобильная вёрстка</span></div>
       </div>
       <div class="site-phones" aria-hidden="true">
@@ -136,7 +182,7 @@
         <div class="mono label">Внутренний сервис · AvtoApp · 2026</div>
         <h2 class="h2" data-split>Портал для сотрудников AvtoApp</h2>
         <p class="lead">Пока клиент на линии, сотрудник может уточнить, какую услугу предложить и кому передать запрос. Между звонками здесь же можно пройти курс или найти инструкцию. У новичков есть свой план на первые дни.</p>
-        <p class="lead">Сам изучил работу сотрудников, продумал архитектуру, нарисовал интерфейсы, написал фронтенд на React и TypeScript и бэкенд базы знаний.</p>
+        <p class="lead">Изучил, как сотрудники обрабатывают заявки. Спроектировал архитектуру и&nbsp;интерфейсы портала, написал фронтенд на React и&nbsp;TypeScript и&nbsp;бэкенд базы знаний.</p>
       </div>
       <dl class="facts">
         <div class="fact f-big"><dt><span data-count="3">3</span></dt><dd>недели от первой строки кода до&nbsp;продакшена</dd></div>
@@ -270,7 +316,7 @@
         <p class="mono career-date">AvtoApp · 2024 — сейчас</p>
         <h2 class="h2" id="career-heading"><span>От логистики</span> <span>до разработки</span></h2>
       </div>
-      <p class="career-story">В 2024 году я пришёл в AvtoApp логистом. Через несколько месяцев возглавил отдел, а затем перешёл в бизнес-аналитику и разработку. Сейчас сам проектирую интерфейсы, пишу код и запускаю продукты для сотрудников и клиентов компании.</p>
+      <p class="career-story">В 2024 году я пришёл в AvtoApp логистом. Через несколько месяцев возглавил отдел, а затем перешёл в бизнес-аналитику и разработку. Сейчас проектирую интерфейсы, пишу код и запускаю продукты для сотрудников и клиентов компании.</p>
       <a class="btn line career-resume" href="https://hh.ru/resume/3a86b61bff11741f5b0039ed1f794b52564e33" target="_blank" rel="noopener">
         <span>Подробное резюме на hh.ru</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>
@@ -291,7 +337,7 @@
       </div>
       <div>
         <dt><strong>2</strong> <span>продукта</span></dt>
-        <dd>Сам разработал сайт avtoapp.ru и&nbsp;портал для сотрудников</dd>
+        <dd>Сайт avtoapp.ru и&nbsp;портал для сотрудников</dd>
       </div>
       <div>
         <dt><strong>15–20</strong><span>%</span></dt>
