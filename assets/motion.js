@@ -65,8 +65,23 @@
       preview.setAttribute('aria-hidden', 'true')
       preview.muted = true
       preview.playsInline = true
-      preview.preload = 'auto'
-      preview.src = 'assets/motion/' + id + '-preview.mp4?v=45'
+      preview.preload = navigator.connection?.downlink < 5 ? 'metadata' : 'auto'
+      preview.src = 'assets/motion/' + id + '-preview.mp4?v=47'
+      const cue = document.createElement('span')
+      cue.className = 'film-cue'
+      cue.setAttribute('aria-hidden', 'true')
+      const label = document.createElement('span')
+      label.textContent = 'Смотреть целиком'
+      const progress = document.createElement('span')
+      progress.className = 'film-perfs'
+      const duration = document.createElement('span')
+      duration.textContent = link.querySelector('.mono').textContent
+      cue.append(label, progress, duration)
+      link.append(cue)
+      preview.addEventListener('timeupdate', () => {
+        if (preview.duration) progress.style.setProperty('--played', preview.currentTime / preview.duration)
+      })
+      preview.addEventListener('error', stop)
       preview.addEventListener('playing', () => {
         if (!preview.paused) preview.classList.add('playing')
       })
@@ -113,30 +128,55 @@
       stop()
       const title = link.nextElementSibling.textContent
       dialog.querySelector('h3').textContent = title
+      dialog.querySelector('.credits').textContent = link.parentElement.querySelector('p').textContent
       error.hidden = true
       error.querySelector('a').href = link.href
       const poster = link.querySelector('img')
       player.poster = poster.currentSrc || poster.src
       player.src = link.href
       if (id === 'trailer') addCaptions()
-      chapters.replaceChildren(...scenes[id].map(([time, name]) => {
+      chapters.replaceChildren(...scenes[id].map(([time, name], i) => {
         const button = document.createElement('button')
         button.type = 'button'
+        button.dataset.time = time
         const stamp = document.createElement('span')
         stamp.className = 'mono'
         stamp.textContent = new Date(time * 1000).toISOString().slice(14, 19)
-        button.append(stamp, name)
+        const still = new Image(320, 180)
+        still.alt = ''
+        still.decoding = 'async'
+        still.onerror = () => still.remove()
+        still.src = 'assets/motion/' + id + '-chapter-' + (i + 1) + '.webp'
+        const title = document.createElement('span')
+        title.textContent = name
+        button.append(still, stamp, title)
         button.onclick = () => {
           player.currentTime = time
           play()
         }
         return button
       }))
+      markChapter()
       dialog.showModal()
       play()
     })
   }
 
+  function markChapter() {
+    const buttons = Array.from(chapters.children)
+    const now = player.currentTime
+    buttons.forEach((button, index) => {
+      const start = +button.dataset.time
+      const end = buttons[index + 1] ? +buttons[index + 1].dataset.time : player.duration
+      const active = now >= start && (index === buttons.length - 1 || now < end)
+      if (active && !button.hasAttribute('aria-current')) button.setAttribute('aria-current', 'true')
+      if (!active && button.hasAttribute('aria-current')) button.removeAttribute('aria-current')
+      const played = end > start ? Math.min(1, Math.max(0, (now - start) / (end - start))) : 0
+      button.style.setProperty('--played', played)
+    })
+  }
+  player.addEventListener('timeupdate', markChapter)
+  player.addEventListener('seeked', markChapter)
   player.addEventListener('error', () => {
     if (dialog.open) error.hidden = false
   })

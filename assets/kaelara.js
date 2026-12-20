@@ -7,7 +7,7 @@
   // Числа в именах файлов соответствуют объектам исходной презентации.
   const chapters = [
     {
-      label: 'Сайт Kaelara', short: 'Сайт', cover: 7,
+      label: 'Сайт Kaelara', short: 'Сайт',
       note: find('.ka-note').textContent,
       slides: [
         [7, 'Главная'],
@@ -17,7 +17,7 @@
       ]
     },
     {
-      label: 'Вход в игру', short: 'Вход', cover: 41,
+      label: 'Вход в игру', short: 'Вход',
       note: 'Пока игра подключается к серверу, на экране входа остаются новости проекта.',
       slides: [
         [41, 'Экран входа'],
@@ -25,7 +25,7 @@
       ]
     },
     {
-      label: 'Персонажи', short: 'Герои', cover: 54,
+      label: 'Персонажи', short: 'Герои',
       note: '',
       slides: [
         [54, 'Выбор персонажа'],
@@ -41,7 +41,7 @@
       ]
     },
     {
-      label: 'Хардкор', short: 'Хардкор', cover: 115,
+      label: 'Хардкор', short: 'Хардкор',
       note: 'Игрок выбирает классический режим или добавляет до восьми испытаний. Перед стартом можно сравнить награды.',
       slides: [
         [94, 'Выбор режима'],
@@ -55,7 +55,7 @@
       ]
     },
     {
-      label: 'Магазин', short: 'Магазин', cover: 156,
+      label: 'Магазин', short: 'Магазин',
       note: '',
       slides: [
         [166, 'Спецпредложения'],
@@ -105,7 +105,7 @@
     [593, 'Карта Калимдора'],
     [595, 'Запределье']
   ]
-  const imageURL = id => 'assets/kaelara/' + id + '.webp'
+  const imageURL = id => 'assets/kaelara/' + id + '.webp?v=7'
   const screen = find('.ka-screen')
   const menu = find('.ka-sections')
   const stops = find('.ka-stops')
@@ -136,9 +136,10 @@
     Array.from(parent.children).forEach((el, i) => el.setAttribute('aria-pressed', i === index))
   }
 
-  function arrows(parent, move) {
+  function arrows(parent, move, surface) {
     for (const dir of [-1, 1]) {
       const b = button(parent, dir < 0 ? 'Назад' : 'Далее', () => move(dir))
+      if (surface && dir < 0) surface.before(b)
       b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
     }
   }
@@ -168,6 +169,7 @@
     const [id, title] = group.slides[index]
     const url = imageURL(id)
     mark(menu, chapter)
+    menu.style.setProperty('--selected', chapter)
     screen.href = url
     screen.setAttribute('aria-label', 'Увеличить. ' + title)
     updateImage(screen.querySelector('img'), url, group.label + '. ' + title)
@@ -188,25 +190,122 @@
     if (viewer.open) showSlide()
   }
 
-  function setZoom(on) {
-    zoom.setAttribute('aria-pressed', on)
-    zoom.setAttribute('aria-label', on ? 'Уменьшить' : 'Увеличить')
-    canvas.tabIndex = on ? 0 : -1
-    canvas.classList.toggle('zoomed', on)
-    if (on) {
-      canvas.focus({ preventScroll: true })
-      canvas.scrollLeft = (canvas.scrollWidth - canvas.clientWidth) / 2
-      canvas.scrollTop = (canvas.scrollHeight - canvas.clientHeight) / 2
+  const photo = canvas.querySelector('img')
+  const less = find('.ka-less')
+  const size = find('.ka-size')
+  const fit = find('.ka-fit')
+  const fingers = new Map()
+  let x = 0, y = 0, scale = 1, base = 1, start = null
+  const clamp = (n, limit) => Math.min(limit, Math.max(-limit, n))
+  function draw(smooth = false) {
+    const w = photo.naturalWidth * scale
+    const h = photo.naturalHeight * scale
+    x = clamp(x, Math.max(0, (w - canvas.clientWidth) / 2))
+    y = clamp(y, Math.max(0, (h - canvas.clientHeight) / 2))
+    canvas.classList.toggle('zoomed', scale > base + .001)
+    photo.classList.toggle('smooth', smooth)
+    photo.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + scale + ')'
+    size.textContent = Math.round(100 * scale) + '%'
+    less.disabled = fit.disabled = scale <= base + .001
+    zoom.disabled = scale >= 3
+  }
+  function fitImage(smooth = false) {
+    if (!viewer.open || !photo.naturalWidth) return
+    base = Math.min(1, canvas.clientWidth / photo.naturalWidth, canvas.clientHeight / photo.naturalHeight)
+    photo.style.width = photo.naturalWidth + 'px'
+    photo.style.height = photo.naturalHeight + 'px'
+    scale = base
+    x = y = 0
+    draw(smooth)
+  }
+  function magnify(target, point, previous = point, smooth = true) {
+    if (!photo.naturalWidth) return
+    const r = canvas.getBoundingClientRect()
+    const next = Math.min(3, Math.max(base, target))
+    const ratio = next / scale
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2
+    x = (point?.x ?? cx) - cx + (x + cx - (previous?.x ?? cx)) * ratio
+    y = (point?.y ?? cy) - cy + (y + cy - (previous?.y ?? cy)) * ratio
+    scale = next
+    draw(smooth)
+  }
+  function stepScale(direction) {
+    const levels = [base, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3].filter(n => n >= base)
+    magnify(direction > 0 ? levels.find(n => n > scale + .001) ?? 3 :
+      levels.reverse().find(n => n < scale - .001) ?? base)
+  }
+  function frameSlide() {
+    fitImage()
+    if (!collection && artIndex === null && chapter === 3 && positions[3] < 6 && photo.naturalWidth) {
+      // В центре снимка — окно режима. На телефоне вписываем его целиком.
+      const detail = Math.min(canvas.clientWidth / (photo.naturalWidth * .42), canvas.clientHeight / (photo.naturalHeight * .74))
+      magnify(Math.min(1,detail), undefined, undefined, false)
     }
   }
+  photo.addEventListener('load', frameSlide)
+  new ResizeObserver(() => { if (viewer.open) frameSlide() }).observe(canvas)
+  fit.onclick = () => fitImage(true)
+  size.onclick = () => magnify(1)
+  zoom.onclick = () => stepScale(1)
+  less.onclick = () => stepScale(-1)
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault()
+    const delta = e.deltaY * (e.deltaMode ? 16 : 1)
+    magnify(scale * Math.exp(-clamp(delta, 160) * .0024), e)
+  }, {passive: false})
+  function gesture() {
+    const [a, b = a] = fingers.values()
+    return { x: (a.x + b.x)/2, y: (a.y + b.y)/2, distance: Math.hypot(a.x-b.x, a.y-b.y) }
+  }
+  canvas.onpointerdown = e => {
+    if (e.button !== 0 || !photo.naturalWidth) return
+    canvas.focus({preventScroll:true})
+    canvas.setPointerCapture(e.pointerId)
+    fingers.set(e.pointerId, e)
+    start = fingers.size === 1 ? e : null
+  }
+  canvas.onpointermove = e => {
+    if (!fingers.has(e.pointerId)) return
+    const last = gesture()
+    fingers.set(e.pointerId, e)
+    const now = gesture()
+    if (fingers.size > 1 || scale > base) {
+      magnify(last.distance ? scale * now.distance / last.distance : scale, now, last, false)
+    }
+  }
+  canvas.onpointerup = e => {
+    if (!fingers.delete(e.pointerId) || !start) return
+    const dx = e.x - start.x, dy = e.y - start.y
+    start = null
+    if (Math.hypot(dx,dy) < 6) {
+      if (scale > base) fitImage(true)
+      else magnify(Math.max(base * 1.45, Math.min(1,base * 2.5)), e)
+    } else if (scale === base && Math.abs(dx) > Math.max(45, 2*Math.abs(dy))) move(dx < 0 ? 1 : -1)
+  }
+  canvas.onlostpointercapture = e => { if (fingers.delete(e.pointerId)) start = null }
+  viewer.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return
+    if (['+', '=', '-'].includes(e.key)) stepScale(e.key === '-' ? -1 : 1)
+    else if (e.key === '0') fitImage(true)
+    else if (e.key === '1') magnify(1)
+    else if (scale > base && e.target === canvas && e.key.startsWith('Arrow')) {
+      x += (Number(e.key === 'ArrowLeft') - Number(e.key === 'ArrowRight')) * 80
+      y += (Number(e.key === 'ArrowUp') - Number(e.key === 'ArrowDown')) * 80
+      draw(true)
+    } else return
+    e.preventDefault()
+    e.stopPropagation()
+  })
 
   function showSlide() {
-    setZoom(false)
+    fingers.clear()
+    start = null
     const isArt = artIndex !== null
     const list = isArt ? artwork : chapters[chapter].slides
     const index = isArt ? artIndex : positions[chapter]
     const [id, title] = list[index]
     updateImage(canvas.querySelector('img'), imageURL(id + (isArt ? wide : 0)), title)
+    if (photo.complete) frameSlide()
     caption(viewer.querySelector('.ka-caption'), title, index, list.length)
   }
 
@@ -216,7 +315,107 @@
     showSlide()
   }
 
+  // Общий просмотрщик для экранов сайта и портала.
+  const portal = document.querySelector('.portal-display')
+  const portalTabs = document.querySelector('.portal-tabs')
+  const tabs = Array.from(portalTabs.children)
+  const pages = document.querySelector('.av-pages')
+  const links = Array.from(pages.querySelectorAll('.av-links a'))
+  const shot = pages.querySelector('.av-shot')
+  const mode = pages.querySelector('.av-mode')
+  const handheld = shot.querySelector('.av-handheld')
+  let portalIndex = 0, pageIndex = 0, mobile = false, collection = null
+
+  function viewScreen(url, title, index, length) {
+    updateImage(photo, url, title)
+    if (photo.complete) fitImage()
+    caption(viewer.querySelector('.ka-caption'), title, index, length)
+  }
+
+  function selectPortal(index) {
+    portalIndex = index
+    const tab = tabs[index]
+    const img = portal.querySelector('img')
+    const url = 'assets/p-' + tab.dataset.page + '.webp'
+    mark(portalTabs, index)
+    portal.href = url
+    img.alt = tab.textContent + ' на портале AvtoApp'
+    if (img.getAttribute('src') !== url) {
+      img.classList.remove('enter')
+      img.onload = () => img.classList.add('enter')
+      img.src = url
+    }
+    if (collection === portal) viewScreen(url, tab.textContent, index, tabs.length)
+  }
+  tabs.forEach((tab, i) => { tab.onclick = () => selectPortal(i) })
+  portalTabs.hidden = false
+
+  function selectPage(index) {
+    const link = links[index]
+    pageIndex = index
+    if (!link.dataset.mobile) mobile = false
+    const url = mobile ? link.dataset.mobile : link.getAttribute('href')
+    const title = link.lastChild.textContent + (mobile ? ' · Мобильная версия' : '')
+    links.forEach(a => {
+      if (a === link) a.setAttribute('aria-current', 'page')
+      else a.removeAttribute('aria-current')
+    })
+    const rail = link.parentNode
+    if (rail.scrollWidth > rail.clientWidth) {
+      rail.scrollLeft += link.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - link.offsetWidth)/2
+    }
+    mode.hidden = !link.dataset.mobile
+    mode.setAttribute('aria-pressed', mobile)
+    shot.href = url
+    shot.classList.toggle('mobile-shot', mobile)
+    handheld.hidden = !mobile
+    updateImage(shot.querySelector(mobile ? '.scr img' : '.av-desktop'), url, link.dataset.caption)
+    caption(pages.querySelector('.av-caption'), link.lastChild.textContent, index, links.length)
+    if (collection === shot) viewScreen(url, title, index, links.length)
+  }
+  function changePage(dir) { selectPage((pageIndex + dir + links.length) % links.length) }
+  mode.onclick = () => { mobile = !mobile; selectPage(pageIndex) }
+  links.forEach((a, i) => {
+    a.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      selectPage(i)
+    }
+  })
+  const pageFrame = shot.parentElement
+  arrows(pageFrame, changePage, shot)
+  const tools = pages.querySelector('.av-tools')
+  tools.hidden = false
+  const compact = matchMedia('(max-width: 800px)')
+  function placeTools() {
+    const focused = document.activeElement
+    if (compact.matches) pageFrame.before(tools)
+    else pageFrame.after(tools)
+    if (tools.contains(focused)) focused.focus({preventScroll: true})
+  }
+  placeTools()
+  compact.addEventListener('change', placeTools)
+  pages.addEventListener('keydown', e => {
+    if (!['ArrowRight','ArrowLeft'].includes(e.key) || e.altKey || e.metaKey || e.ctrlKey) return
+    e.preventDefault()
+    changePage(e.key === 'ArrowRight' ? 1 : -1)
+    if (links.includes(e.target) || (e.target === mode && mode.hidden)) links[pageIndex].focus({preventScroll:true})
+  })
+  selectPage(0)
+  for (const link of [portal, shot]) {
+    link.setAttribute('aria-haspopup','dialog')
+    link.onclick = e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      collection = link
+      viewer.showModal()
+      if (collection === portal) selectPortal(portalIndex)
+      else selectPage(pageIndex)
+    }
+  }
   function move(dir) {
+    if (collection === shot) return changePage(dir)
+    if (collection === portal) return selectPortal((portalIndex + dir + tabs.length) % tabs.length)
     if (artIndex !== null) {
       artIndex = (artIndex + dir + artwork.length) % artwork.length
       showSlide()
@@ -227,11 +426,9 @@
     }
   }
 
-  chapters.forEach(({label, short, cover}, i) => {
+  chapters.forEach(({label, short}, i) => {
     const b = button(menu, label, () => { chapter = i; render() })
-    b.innerHTML = '<img loading="lazy" decoding="async" alt="" width="96" height="54" src="' +
-      imageURL(cover + '-sm') + '"><span>' + label + '</span><small>' + short +
-      '</small><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
+    b.innerHTML = '<span>' + label + '</span><small>' + short + '</small>'
   })
   characters.forEach(([label, index]) => {
     button(camp, label, () => {
@@ -260,6 +457,9 @@
     img.fetchPriority = 'low'
     img.dataset.art = id
     b.append(img)
+    const caption = document.createElement('span')
+    caption.textContent = title
+    b.append(caption)
   })
   let visibleArt = false
   function loadArt() {
@@ -294,7 +494,7 @@
   strip.addEventListener('scroll', updateEdges, { passive: true })
   if ('ResizeObserver' in window) new ResizeObserver(updateEdges).observe(strip)
   else window.addEventListener('resize', updateEdges)
-  arrows(find('.ka-gallery .ka-arrows'), move)
+  arrows(screen.parentElement, move, screen)
   arrows(viewer.querySelector('.ka-arrows'), move)
   screen.setAttribute('aria-haspopup', 'dialog')
   screen.addEventListener('click', event => {
@@ -302,24 +502,15 @@
     event.preventDefault()
     openViewer(null)
   })
-  const videos = find('.ka-videos')
-  const compact = matchMedia('(max-width: 820px)')
-  function placeVideos() {
-    find(compact.matches ? '.ka-layout' : '.ka-index').append(videos)
-  }
-  compact.addEventListener('change', placeVideos)
-  placeVideos()
   find('.ka-close').onclick = () => viewer.close()
-  zoom.onclick = () => setZoom(!canvas.classList.contains('zoomed'))
-  canvas.onclick = e => { if (e.target === canvas) viewer.close() }
-  viewer.onclose = () => { artIndex = null; setZoom(false) }
+  viewer.onclose = () => { collection = null; artIndex = null; fingers.clear(); canvas.classList.remove('zoomed') }
   section.addEventListener('keydown', e => {
     if (!['ArrowRight', 'ArrowLeft'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return
-    if ((!viewer.open && !e.target.closest('.ka-gallery, .ka-sections')) || canvas.classList.contains('zoomed')) return
+    if ((!viewer.open && !e.target.closest('.ka-gallery, .ka-sections'))) return
     e.preventDefault()
     move(e.key === 'ArrowRight' ? 1 : -1)
   })
-  for (const surface of [screen, canvas]) {
+  for (const surface of [screen, shot]) {
     let start
     surface.addEventListener('touchstart', e => {
       start = e.touches.length === 1 ? e.touches[0] : null
@@ -328,7 +519,10 @@
       if (!start || canvas.classList.contains('zoomed')) return
       const end = e.changedTouches[0]
       const dx = end.clientX - start.clientX
-      if (Math.abs(dx) > Math.max(45, 2 * Math.abs(end.clientY - start.clientY))) move(dx < 0 ? 1 : -1)
+      if (Math.abs(dx) > Math.max(45, 2 * Math.abs(end.clientY - start.clientY))) {
+        const step = surface === shot ? changePage : move
+        step(dx < 0 ? 1 : -1)
+      }
       start = null
     }, { passive: true })
   }
