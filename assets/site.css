@@ -762,6 +762,13 @@ html:has(.cinema[open]) { overflow: hidden; }
 .cinema::backdrop { background: rgb(7 6 13 / .96); backdrop-filter: blur(18px); }
 .cinema-bar, .chapters { display: flex; align-items: center; gap: clamp(12px,1.8vw,40px); min-height: var(--band); }
 .cinema-bar h3 { font-size: clamp(22px,1.84vw,44px); letter-spacing: -.05em; line-height: 1.05; }
+@media (min-width: 851px) {
+  /* Учитываем высоту заглавных и нижние выносные элементы Onest в обоих кеглях. */
+  .cinema-bar :is(h3, .credits) {
+    text-box: trim-both cap alphabetic;
+    padding-bottom: .19em;
+  }
+}
 .cinema button { background: none; border: 0; cursor: pointer; min-height: 44px; }
 .cinema-bar button { display: grid; place-items: center; margin: 0 2px 0 auto; padding: 0; width: clamp(44px,3vw,64px); aspect-ratio: 1; border-radius: 50%; flex-shrink: 0; }
 .cinema-bar svg { width: 100%; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
@@ -799,7 +806,7 @@ html:has(.cinema[open]) { overflow: hidden; }
   .cinema { width: 95vw; }
   .cinema-bar { flex-wrap: wrap; padding: 8px 0 16px; gap: 8px; }
   .cinema-bar h3 { font-size: clamp(17px,4.7vw,24px); }
-  .cinema .credits { order: 2; width: 100%; font-size: 14px; }
+  .cinema .credits { order: 2; width: 100%; font-size: 14px; text-wrap: balance; }
   .chapters { grid-template-columns: repeat(2,1fr); gap: 12px; padding-block: 16px; }
   .chapters button { font-size: 14px; column-gap: 8px; }
   .chapters img { width: min(15vw,96px); }
