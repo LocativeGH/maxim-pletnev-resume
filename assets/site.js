@@ -173,7 +173,8 @@
       if (el !== null) {
         e.preventDefault()
         if (location.hash !== id) history.pushState(null, '', id)
-        lenis.scrollTo(el, { duration: 1.12 })
+        const target = id === '#kaelara' && window.studioMotion ? window.studioMotion.anchorY(el) : el
+        lenis.scrollTo(target, { duration: 1.12 })
       }
     }))
   }

@@ -26,7 +26,11 @@ window.studioMotion = (() => {
     if (window.dispatchEvent(new CustomEvent('studio:jump',{cancelable:true,detail:top})))
       window.scrollTo({top,behavior:'instant'})
   }
-  const go = el => jump(scrollY + el.getBoundingClientRect().top - (el.closest('.folio') ? header.offsetHeight : 0))
+  function anchorY(el) {
+    const offset = el.closest('.folio') ? header.offsetHeight : parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+    return scrollY + el.getBoundingClientRect().top - offset
+  }
+  const go = el => jump(anchorY(el))
   function refresh() {
     window.ScrollTrigger?.refresh()
     requestTick()
@@ -283,5 +287,5 @@ window.studioMotion = (() => {
       }
     })
   }
-  return {jump,go,refresh,observe,crossTo,reflow,expand,fold}
+  return {jump,go,anchorY,refresh,observe,crossTo,reflow,expand,fold}
 })()

@@ -203,7 +203,8 @@ main > .site { --signal: #271943; }
   .hero-cases { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
 }
 @media (max-width: 740px) {
-  .ka .ka-poster { padding-top: 74px; background: var(--night); }
+  main > .ka { scroll-margin-top: var(--mast-height); }
+  .ka .ka-poster { padding-top: 0; background: var(--night); }
   .ka .ka-poster::after { display: none; }
   .ka .ka-scene { background: transparent; mask-image: none; }
   .ka .ka-ice { mask-image: linear-gradient(transparent,black 25%); }
