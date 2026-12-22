@@ -111,6 +111,7 @@
   let visible = false
   let requested = !motion.matches
   let progressFrame
+  let introTimer
 
   function selectView(view, screen = 'sky-about') {
     gallery.dataset.view = view
@@ -149,8 +150,14 @@
     const cover = gallery.dataset.view === 'cover'
     play.classList.toggle('running', running)
     gallery.classList.toggle('paused', !running)
+    clearTimeout(introTimer)
     if (running && cover) {
       gallery.classList.add('intro')
+      // Load both clips together. Keep the crest visible until the first tour frame is ready.
+      tour.preload = 'auto'
+      introTimer = setTimeout(() => {
+        tour.play().catch(onTourBlocked)
+      }, 800)
       backdrop.play().catch(err => {
         if (err.name !== 'AbortError' && requested && gallery.dataset.view === 'cover') startTour()
       })
@@ -158,10 +165,12 @@
       backdrop.pause()
     }
     if (running && gallery.dataset.view === 'tour') {
-      tour.play().catch(err => {
-        if (err.name !== 'AbortError') { requested = false; syncSkydee() }
-      })
+      tour.play().catch(onTourBlocked)
     } else tour.pause()
+  }
+
+  function onTourBlocked(err) {
+    if (err.name !== 'AbortError') { requested = false; syncSkydee() }
   }
 
   function startTour(time = 0) {
@@ -171,10 +180,12 @@
     syncSkydee()
   }
 
-  backdrop.addEventListener('timeupdate', () => {
-    if (requested && gallery.dataset.view === 'cover' && backdrop.currentTime >= 3) startTour()
-  })
   tour.addEventListener('playing', () => {
+    if (gallery.dataset.view === 'cover') {
+      if (!requested || !visible || document.hidden) return tour.pause()
+      selectView('tour')
+      backdrop.pause()
+    }
     cancelAnimationFrame(progressFrame)
     progress()
   })
@@ -272,6 +283,18 @@
   if (window.Lenis) {
     lenis = new window.Lenis({ duration: 1.15, smoothWheel: true })
     lenis.on('scroll', ST.update)
+
+    // Lock the animation, too. Overflow and resize alone leave Lenis' tween
+    // running behind the dialog, even after its target matches scrollY.
+    const dialogs = [...document.querySelectorAll('dialog')]
+    const syncDialogs = () => {
+      if (dialogs.some(dialog => dialog.open)) lenis.stop()
+      else lenis.start()
+    }
+    const modalState = new MutationObserver(syncDialogs)
+    for (const dialog of dialogs) modalState.observe(dialog, { attributes: true, attributeFilter: ['open'] })
+    syncDialogs()
+
     // Let the portfolio switch chapters without a long scroll through every case.
     window.addEventListener('studio:jump', event => {
       lenis.resize()
