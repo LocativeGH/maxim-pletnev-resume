@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Максим Плетнев · Моушн-дизайн, сайты и разработка</title>
-<meta name="description" content="Разрабатываю веб-приложения, автоматизирую бизнес-процессы, проектирую интерфейсы и создаю игровые трейлеры от сценария до озвучки. В портфолио — Kaelara, Valkyrion, Skydee и AvtoApp.">
+<meta name="description" content="Разрабатываю веб-приложения, автоматизирую бизнес-процессы, проектирую интерфейсы и создаю игровые трейлеры от сценария до озвучки. В портфолио — Kaelara, Valkyrion и AvtoApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="Максим Плетнев — дизайн, разработка и моушн">
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="assets/showcase.css?v=60">
 <link rel="stylesheet" href="assets/portfolio.css?v=4">
 <link rel="stylesheet" href="assets/studio.css?v=5">
+<link rel="stylesheet" href="assets/projects.css">
 <noscript><style>img[data-src] { display: none; }</style></noscript>
 </head>
 <body>
@@ -57,13 +58,12 @@
   <nav aria-label="Разделы">
     <a href="#motion">Моушн</a>
     <a href="#kaelara">Kaelara</a>
-    <a href="#skydee">Skydee</a>
     <a href="#site">AvtoApp</a>
     <a href="#automation">AI-заявки</a>
     <a href="#case">Портал</a>
-    <a href="#works" class="all-work" aria-label="Все работы (15)">
+    <a href="#works" class="all-work" aria-label="Все работы (14)">
       <span class="fan" aria-hidden="true"><img src="assets/folio/outdoor-313c8d1/zest-1.webp" alt=""><img src="assets/folio/forma-1.webp" alt=""><img src="assets/folio/hrum-1.webp" alt=""></span>
-      <span>Работы<sup>15</sup></span>
+      <span>Работы<sup>14</sup></span>
     </a>
     <a href="#contact" class="pill">Связаться</a>
   </nav>
@@ -115,7 +115,6 @@
     </div>
     <nav class="hero-cases" aria-label="Разработка">
       <a href="#kaelara" aria-label="Kaelara и Valkyrion"><span class="samples" aria-hidden="true"><img alt="" width="90" height="62" decoding="async" src="assets/kaelara/156-sm.webp"><img alt="" width="90" height="62" decoding="async" src="assets/kaelara/7-sm.webp"></span><b>Kaelara</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
-      <a href="#skydee"><span class="samples" aria-hidden="true"><img alt="" width="90" height="62" decoding="async" src="assets/skydee/landscape-mini.webp"><img alt="" width="90" height="62" decoding="async" src="assets/skydee/crest.webp"></span><b>Skydee<span>.ru</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
       <a href="#site"><span class="samples" aria-hidden="true"><img alt="" width="90" height="62" decoding="async" src="assets/l-tires-mini.webp"><img alt="" width="90" height="62" decoding="async" src="assets/l-home-mini.webp"></span><b>AvtoApp<span>.ru</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
       <a href="#automation" aria-label="AI-автоматизация заявок"><span class="samples" aria-hidden="true"><i class="sample-letter"></i><i class="sample-envelope"></i></span><b>AI<span>-автоматизация</span><small>-заявки</small></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
       <a href="#case"><span class="samples" aria-hidden="true"><img alt="" width="90" height="62" decoding="async" src="assets/p-course-mini.webp"><img alt="" width="90" height="62" decoding="async" src="assets/p-home-mini.webp"></span><b>Портал<span> AvtoApp</span></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M6 19h13V6"/></svg></a>
@@ -133,23 +132,68 @@
   </section>
 
   <section class="ka" id="kaelara" aria-labelledby="ka-title">
-    <div class="ka-layout">
+    <div class="ka-poster case-poster">
+      <h2 id="ka-title" aria-label="Kaelara и Valkyrion">
+        <svg class="ka-scene" viewBox="0 0 1600 860" fill="none" stroke="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ka-fade">
+              <stop stop-color="white" stop-opacity="0"/>
+              <stop offset=".45" stop-color="white" stop-opacity=".7"/>
+              <stop offset="1" stop-color="white"/>
+            </linearGradient>
+            <mask id="ka-haze"><rect width="1024" height="1536" fill="url(#ka-fade)"/></mask>
+            <!-- Контур шлема, наплечника, крыла и кристалла на исходной иллюстрации. -->
+            <clipPath id="ka-armour">
+              <path d="M0 1018 Q22 943 61 908 Q129 861 228 867 L280 877 266 842 280 832 251 836 Q198 806 133 830 L157 796 98 822 210 718 229 705 246 668 281 639 306 629 354 590 300 522 Q361 511 441 554 L470 588 466 532 423 489 348 469 Q433 435 559 498 L609 450 661 411 683 417 650 362 Q747 301 827 398 L843 416 877 401 889 406 919 383 950 376 933 325 940 306 897 280 872 245 897 259 864 208 896 225 883 180 910 203 896 100 935 183 940 151 953 198 975 190 961 236 987 228 974 270 975 314 990 361 1024 381 1024 1536 0 1536Z"/>
+            </clipPath>
+            <g id="ka-splinter">
+              <path d="M0 0 25 86 13 130 -8 90Z" fill="#a2c2ff"/>
+              <path d="M0 0 6 79 -8 90Z" fill="#ebfaff"/>
+              <path d="M6 79 25 86 13 130Z" fill="#675de3"/>
+              <path d="M-8 90 6 79 13 130Z" fill="#c6f3ff"/>
+            </g>
+          </defs>
+          <g class="ka-ice">
+            <g transform="translate(480 -165) scale(1.11)">
+              <image href="assets/kaelara/val.webp" width="1024" height="1536" mask="url(#ka-haze)"/>
+            </g>
+          </g>
+          <text x="60" dx="0 14 0 0 4 0 5" y="348" textLength="1460" lengthAdjust="spacingAndGlyphs" class="ka-type">KAELARA</text>
+          <g class="ka-warrior">
+            <g transform="translate(480 -165) scale(1.11)">
+              <image href="assets/kaelara/val.webp" width="1024" height="1536" clip-path="url(#ka-armour)"/>
+            </g>
+          </g>
+          <g class="ka-shards">
+            <use href="#ka-splinter" transform="translate(783 43) rotate(47) scale(.38)"/>
+            <use href="#ka-splinter" transform="translate(951 190) rotate(54) scale(.91)"/>
+            <use href="#ka-splinter" transform="translate(756 521) rotate(42) scale(.31)"/>
+            <use href="#ka-splinter" transform="translate(754 674) rotate(52) scale(1.1)"/>
+            <use href="#ka-splinter" transform="translate(700 720) rotate(38) scale(.2)"/>
+            <use href="#ka-splinter" transform="translate(1515 584) rotate(32) scale(.61)"/>
+          </g>
+        </svg>
+      </h2>
       <div class="ka-intro">
-        <h2 class="h2" id="ka-title" aria-label="Kaelara и Valkyrion">
-          <img src="assets/kaelara/logo.webp" alt="Kaelara" loading="lazy" decoding="async">
-          <img src="assets/kaelara/val-mark.webp" alt="Valkyrion" loading="lazy" decoding="async">
-        </h2>
-        <p>Переработал сайт Kaelara и&nbsp;написал фронтенд на&nbsp;React. Для Valkyrion сделал игровые интерфейсы и&nbsp;анимацию рулетки.</p>
+        <p>Обновил дизайн сайта <a class="ka-live" href="https://kaelara.one/ru" target="_blank" rel="noopener" aria-label="Открыть сайт Kaelara">Kaelara<span aria-hidden="true">↗</span></a> и&nbsp;написал фронтенд на&nbsp;React. Для Valkyrion создал игровые интерфейсы и&nbsp;анимацию рулетки.</p>
         <div class="ka-videos">
           <a href="https://youtu.be/77dD80ObmAA" target="_blank" rel="noopener">Видео о сайте</a>
           <a href="https://youtu.be/3W7BZDNNRt0" target="_blank" rel="noopener">Анимация рулетки</a>
         </div>
       </div>
-      <div class="ka-gallery">
+    </div>
+    <div class="ka-layout" id="ka-screens">
+      <div class="ka-directory">
+        <div class="ka-marks">
+          <img src="assets/kaelara/logo.webp" alt="Kaelara" loading="lazy" decoding="async">
+          <img src="assets/kaelara/val-mark.webp" alt="Valkyrion" loading="lazy" decoding="async">
+        </div>
         <div class="ka-sections" role="group" aria-label="Разделы проекта" hidden></div>
+      </div>
+      <div class="ka-gallery">
         <div class="gallery-frame">
           <a class="ka-screen" href="assets/kaelara/7.webp" aria-label="Увеличить снимок">
-            <img width="1760" height="878" loading="lazy" decoding="async" fetchpriority="low" src="assets/kaelara/7.webp" alt="Главная страница Kaelara">
+            <img width="2546" height="1271" loading="lazy" decoding="async" fetchpriority="low" src="assets/kaelara/7.webp" alt="Главная страница Kaelara">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
           </a>
         </div>
@@ -188,58 +232,23 @@
     </dialog>
   </section>
 
-  <section class="skydee" id="skydee" aria-labelledby="skydee-title">
-    <div class="skydee-copy">
-      <h2 class="h2" data-split id="skydee-title">Skydee</h2>
-      <p class="lead">Запустил сайт сервера World of Warcraft. Спроектировал интерфейс, создал анимацию, написал фронтенд и&nbsp;бэкенд.</p>
-      <a class="btn dark magnetic" href="https://skydee.ru/" target="_blank" rel="noopener"><span><span class="sky-open">Открыть </span>skydee.ru ↗</span></a>
-    </div>
-    <div class="skydee-gallery" data-view="cover">
-      <div class="skydee-stage">
-        <video class="sky-land" aria-hidden="true" muted playsinline loop preload="none" poster="assets/skydee/landscape.webp" src="assets/skydee/landscape.mp4"></video>
-        <div class="sky-crest" aria-hidden="true"><img src="assets/skydee/crest.webp" loading="lazy" width="960" height="467" alt=""></div>
-        <div class="sky-show" id="sky-about" inert>
-          <div class="sky-scenes" role="group" aria-label="Сцены ролика">
-            <button type="button" data-time="0"><span>01</span>Заставка</button>
-            <button type="button" data-time="2.55"><span>02</span>Идея проекта</button>
-            <button type="button" data-time="8.25"><span>03</span>Путь престижа</button>
-            <button type="button" data-time="11.75"><span>04</span>Вознесение</button>
-          </div>
-          <video class="sky-tour" src="assets/skydee/about.mp4" aria-label="Анимация страницы «О проекте» на skydee.ru, без звука" muted playsinline preload="none"></video>
-        </div>
-        <div class="sky-stills" inert>
-          <div class="skydee-screens" aria-live="polite">
-            <img id="sky-home" data-src="assets/skydee/home.webp" width="1600" height="900" loading="lazy" alt="Главная Skydee">
-            <img id="sky-features" data-src="assets/skydee/features.webp" width="1600" height="900" loading="lazy" aria-hidden="true" alt="Как уровень противников меняется вместе с уровнем героя">
-            <img id="sky-news" data-src="assets/skydee/news.webp" width="1600" height="900" loading="lazy" aria-hidden="true" alt="Новости Skydee и описания обновлений">
-            <img id="sky-stats" data-src="assets/skydee/stats.webp" width="1600" height="900" loading="lazy" aria-hidden="true" alt="Рейтинг игроков с портретами персонажей и фильтрами по классам">
-          </div>
-          <img class="skydee-phone" data-src="assets/skydee/mobile.webp" width="780" height="1688" loading="lazy" alt="Мобильная версия главной Skydee">
-        </div>
-      </div>
-      <div class="sky-tools">
-        <div class="skydee-switch" role="group" aria-label="Экраны сайта Skydee" hidden>
-          <button type="button" class="sky-play" aria-label="Смотреть ролик о Skydee" aria-controls="sky-about">
-            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" pathLength="1"/><path d="M17 13.5v17L31 22z"/><path d="M15 14h5v16h-5zm9 0h5v16h-5z"/></svg>
-          </button>
-          <button type="button" aria-controls="sky-about" aria-pressed="true">О проекте</button>
-          <button type="button" aria-controls="sky-home" aria-pressed="false">Главная</button>
-          <button type="button" aria-controls="sky-features" aria-pressed="false"><span>Механики</span><span>Игра</span></button>
-          <button type="button" aria-controls="sky-news" aria-pressed="false">Новости</button>
-          <button type="button" aria-controls="sky-stats" aria-pressed="false">Статистика</button>
-        </div>
-        <a href="https://skydee.ru/about/" target="_blank" rel="noopener">Страница «О проекте» ↗</a>
-      </div>
-    </div>
-  </section>
-
   <!-- Сайт avtoapp.ru -->
   <section class="site" id="site" aria-labelledby="av-title">
-    <div class="av-cover">
-      <img class="av-road" src="assets/avtoapp-road.webp" loading="lazy" decoding="async" alt="" width="1774" height="887">
+    <div class="av-cover case-poster">
+      <h2 id="av-title" aria-label="AvtoApp">
+        <svg viewBox="0 0 1600 860" class="av-poster" aria-hidden="true">
+          <g class="av-lines" fill="none" stroke="currentColor">
+            <path d="M1753 1280 519 750 Q294 642 -167 819" stroke-width="74"/>
+            <path d="M1710 1338 521 820 Q224 693 -167 897" stroke-width="8"/>
+            <path d="M1690 1356 502 834 Q215 714 -167 935" stroke-width="3"/>
+          </g>
+          <text x="61" dx="0 0 20 3 2 0 0" y="325" textLength="1470" lengthAdjust="spacingAndGlyphs">AvtoApp</text>
+          <g class="av-car">
+            <image href="assets/avtoapp-gt.webp" x="642" y="221" width="984" height="656"/>
+          </g>
+        </svg>
+      </h2>
       <div class="av-copy">
-        <p class="av-kicker mono">Разработка по&nbsp;ТЗ заказчика&nbsp;·&nbsp;2026</p>
-        <h2 id="av-title">AvtoApp<span>.ru</span></h2>
         <p class="av-line">23 услуги для водителей</p>
         <p class="av-about">От вызова эвакуатора до&nbsp;подбора шин. Для автопарков и&nbsp;партнёров сделал отдельные страницы.</p>
         <a class="av-jump" href="#av-pages">Смотреть экраны<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
@@ -251,6 +260,7 @@
 
     <div class="av-pages" id="av-pages" role="group" aria-labelledby="av-heading">
       <div class="av-index">
+        <p class="av-edition mono">AvtoApp.ru · 2026</p>
         <h3 id="av-heading">Экраны сайта</h3>
         <p class="av-role">По техническому заданию AvtoApp разработал интерфейс для компьютеров и&nbsp;телефонов — от&nbsp;выбора услуги до&nbsp;отправки заявки. Написал фронтенд на&nbsp;Next.js и&nbsp;бэкенд.</p>
         <nav class="av-links" aria-label="Страницы AvtoApp">
@@ -512,8 +522,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 <script src="assets/kaelara.js?v=57" defer></script>
-<script src="assets/site.js?v=57" defer></script>
-<script src="assets/studio.js?v=3" defer></script>
-<script src="assets/gallery.js" defer></script>
+<script src="assets/site.js?v=58" defer></script>
+<script src="assets/studio.js?v=4" defer></script>
+<script src="assets/gallery.js?v=2" defer></script>
 </body>
 </html>

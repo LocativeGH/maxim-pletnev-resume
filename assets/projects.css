@@ -1,0 +1,328 @@
+/* Portfolio covers. The masks, lettering and art share one coordinate system. */
+.case-poster { position: relative; isolation: isolate; overflow: clip; }
+.case-poster h2 { margin: 0; }
+.case-poster svg { display: block; }
+.case-poster text { font-family: var(--sans); }
+.ka, .av-cover { --gutter: clamp(20px, 4.35vw, 140px); }
+main > .ka {
+  --night: #0c0d16;
+  --v: #b8c5ff;
+  padding-top: 0;
+  background: var(--night);
+}
+.ka-poster { margin-inline: calc(-1 * var(--pad)); }
+.ka-poster {
+  padding-top: max(0px, 112px - 6vw);
+  color: #f2f4ff;
+  background: linear-gradient(125deg,#101428 5%,#1d2861 45%,#294b88);
+}
+.ka-poster::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 24%;
+  background: linear-gradient(transparent, var(--night));
+  pointer-events: none;
+}
+.ka .ka-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: none;
+  fill: none;
+  background: linear-gradient(20deg,#0c0d16 9%,transparent 48%);
+  mask-image: linear-gradient(transparent,black 7%);
+}
+.ka-type {
+  fill: #f3f5ff;
+  font-size: 314px;
+  font-weight: 900;
+  letter-spacing: -.022em;
+}
+.ka-ice { opacity: .65; }
+.ka-warrior { filter: drop-shadow(-8px 8px 13px #10143835); }
+.ka-shards { pointer-events: none; }
+.ka-poster .ka-intro {
+  position: absolute;
+  z-index: 1;
+  bottom: 17%;
+  left: var(--gutter);
+  padding: 0;
+  width: 36%;
+  gap: clamp(16px,2.1vw,56px);
+}
+.ka-poster .ka-intro p {
+  max-width: 32ch;
+  font-size: clamp(17px,1.56vw,40px);
+  font-weight: 450;
+  letter-spacing: -.027em;
+  line-height: 1.32;
+}
+.ka-live {
+  white-space: nowrap;
+  color: #c4d2ff;
+  border-bottom: 1px solid currentColor;
+}
+.ka-live span { display: inline-block; font-size: .79em; vertical-align: .13em; margin-left: .1em; }
+.ka-live:is(:hover, :focus-visible) { color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .ka-live span { transition: transform .32s var(--ease); }
+  .ka-live:hover span { transform: translate(10%, -10%); }
+}
+.ka .ka-videos { flex-flow: row wrap; gap: 0 1.75vw; font-size: clamp(14px,1.14vw,27px); }
+.ka-layout::before, .ka-layout::after { content: none; }
+.ka .ka-layout {
+  display: grid;
+  padding-top: 3vw;
+  grid-template-columns: minmax(0, .3fr) minmax(0, 1fr);
+  gap: 6vw;
+  scroll-margin-top: 6vw;
+}
+.ka-directory { min-width: 0; }
+.ka-marks { display: flex; align-items: center; gap: 6%; margin-bottom: 2.7vw; }
+.ka-marks img { width: 52%; }
+.ka-marks img + img { width: 42%; }
+.ka .ka-sections { display: flex; flex-direction: column; margin: 0; border: 0; }
+.ka .ka-sections::after { content: none; }
+.ka .ka-sections button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .67em 0;
+  font-size: clamp(18px,1.68vw,44px);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  border-top: 1px solid var(--line);
+  transition: color .25s;
+}
+.ka-sections button::after {
+  content: "";
+  width: .43em;
+  aspect-ratio: 1;
+  background: var(--v);
+  transform: rotate(45deg) scale(0);
+  margin-right: .25em;
+  transition: transform .42s var(--ease);
+}
+.ka-sections button[aria-pressed=true]::after { transform: rotate(135deg) scale(1); }
+/* Let the screenshot size the frame, including the wider website views. */
+.ka .ka-screen { display: block; aspect-ratio: auto; border-radius: clamp(8px,.9vw,24px); }
+.ka .ka-screen img { position: static; display: block; height: auto; }
+/* Keep the arrows and format switch still when comparing 4:3 through 32:9. */
+.ka-gallery:has(.ka-camp:not([hidden])) .gallery-frame {
+  aspect-ratio: 16/9;
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ka-gallery:has(.ka-camp:not([hidden]) [aria-label="4:3"][aria-pressed=true]) .ka-screen {
+  width: 75%;
+  justify-self: center;
+}
+.ka .ka-screen.ka-detail img { transform: none; }
+.ka .ka-note { font-size: clamp(15px,1.12vw,28px); }
+.ka .ka-caption { font-size: clamp(20px,1.7vw,40px); }
+.ka .ka-art { margin-top: clamp(28px,4vw,108px); }
+.ka .ka-art-head { margin-bottom: clamp(16px,1.8vw,48px); }
+
+/* AvtoApp */
+main > .site { --signal: #271943; }
+.site .av-cover {
+  padding: max(1.7vw, 124px - 4.65vw) 0 0;
+  min-height: 0;
+  display: block;
+  color: #fffcf4;
+  background: #6639ec;
+}
+.site .av-cover::after { content: none; }
+.av-cover .av-poster { width: 100%; height: auto; }
+.av-poster text {
+  font-weight: 900;
+  font-size: 341px;
+  letter-spacing: -.023em;
+  fill: currentColor;
+}
+.av-lines { color: #8156ff; }
+.av-car { filter: drop-shadow(-10px 24px 18px #2410594f); }
+.site .av-copy {
+  position: absolute;
+  top: 50%;
+  left: var(--gutter);
+  width: 34%;
+  padding: 0;
+}
+.site .av-line { font-size: clamp(24px,2.72vw,72px); max-width: 14ch; line-height: 1.02; letter-spacing: -.057em; }
+.site .av-about { font-size: clamp(16px,1.28vw,34px); letter-spacing: -.02em; line-height: 1.35; color: inherit; max-width: 33ch; }
+.site .av-jump { color: white; background: var(--ink); margin-top: clamp(18px,1.86vw,56px); }
+.site .av-jump:hover { color: var(--ink); background: white; }
+.site .site-phones {
+  position: absolute;
+  inset: auto 8% 2.4% auto;
+  width: 18.4%;
+  height: auto;
+  z-index: 1;
+  opacity: 1;
+}
+.site .site-phones .ph { width: 100%; transform: rotate(11deg); }
+.site .site-phones .iphone .display { box-shadow: 0 2.5vw 3.6vw #0c072059,0 .6vw 1.6vw #110d1f4d; }
+.site .av-handheld::before { filter: none; background-position: center; }
+.site .av-edition { margin-bottom: 1em; color: var(--ink-2); }
+
+@media (max-width: 1090px) {
+  .ka .ka-videos { font-size: 13px; }
+  .ka .ka-intro { width: 40%; bottom: 11%; gap: 12px; }
+  .ka .ka-videos { gap: 0 14px; }
+  .ka .ka-layout { grid-template-columns: minmax(0,.35fr) minmax(0,1fr); gap: 4.5vw; }
+  .site .av-copy { width: 36%; top: 52%; }
+  .site .av-about { font-size: 15px; }
+  .site .av-jump { font-size: 14px; padding: 12px 18px; min-height: 44px; margin-top: 16px; }
+}
+@media (max-width: 820px) {
+  .ka .ka-layout { display: block; padding-top: 30px; }
+  .ka .ka-videos { gap: 0 12px; }
+  .ka .ka-intro p { font-size: 16px; }
+  .ka .ka-marks { max-width: 224px; margin: 0 0 14px; }
+  .ka .ka-sections { flex-direction: row; margin-bottom: 16px; justify-content: space-between; gap: 4px; }
+  .ka .ka-sections button {
+    border-top: 0;
+    border-bottom: 2px solid transparent;
+    min-height: 44px;
+    font-size: clamp(13px,3.54vw,18px);
+    letter-spacing: -.025em;
+    padding: 0;
+    color: #b6b9ce;
+  }
+  .ka .ka-sections button[aria-pressed=true] { border-color: var(--v); color: white; }
+  .ka .ka-sections button::after { content: none; }
+  .site .av-copy { top: 54%; width: 39%; }
+  .site .av-line { font-size: 22px; }
+  .site .av-about { font-size: 14px; margin-top: 8px; }
+}
+@media (max-width: 760px) {
+  .hero-cases { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+}
+@media (max-width: 740px) {
+  .ka .ka-poster { padding-top: 74px; background: var(--night); }
+  .ka .ka-poster::after { display: none; }
+  .ka .ka-scene { background: transparent; mask-image: none; }
+  .ka .ka-ice { mask-image: linear-gradient(transparent,black 25%); }
+  .ka .ka-poster h2 { overflow: clip; position: relative; }
+  .ka .ka-poster h2::after {
+    content: "";
+    position: absolute;
+    inset: 62% 0 -1px;
+    background: linear-gradient(transparent,var(--night));
+  }
+  .ka .ka-intro {
+    position: relative;
+    inset: auto;
+    margin: -1vw var(--gutter) 0;
+    padding-bottom: 14px;
+    width: auto;
+  }
+  .ka .ka-intro p { font-size: clamp(17px,3.5vw,20px); max-width: 42ch; }
+  .ka .ka-videos { gap: 0 18px; font-size: clamp(13px,3.52vw,16px); }
+  .ka .ka-videos a::before { width: 1.55em; height: 1.55em; }
+  .ka .ka-layout { padding-top: 16px; }
+  .ka-poster + .ka-layout .ka-marks { display: none; }
+  .ka .ka-gallery .ka-caption { font-size: 17px; }
+  .ka .ka-gallery .ka-note { min-height: 0; font-size: 14px; }
+  .ka .ka-art { margin-top: 32px; }
+  .site .av-cover { padding: 80px 0 30px; background: #6639ec; }
+  .site .av-cover h2 { position: relative; overflow: clip; clip-path: ellipse(95% 100% at 75% 0); }
+  .site .av-copy { position: relative; inset: auto; width: auto; margin: 36px var(--gutter) 0; }
+  .site .av-line { font-size: clamp(24px,6.6vw,36px); max-width: none; }
+  .site .av-about { font-size: 16px; margin-top: 14px; max-width: 40ch; }
+  .site .av-jump { margin-top: 20px; font-size: 15px; }
+  .site .av-pages { padding-top: 44px; scroll-margin-top: 56px; }
+  .site .site-phones { inset: calc(80px + 17vw) auto auto 7%; width: 20%; }
+  .site .site-phones .ph { transform: rotate(-9deg); }
+}
+@media (max-width: 560px) {
+  .ka .ka-poster h2 { height: 84vw; }
+  .ka .ka-scene { overflow: visible; }
+  .ka .ka-ice, .ka .ka-warrior { transform: translate(-608px,46px) scale(1.37); }
+  .ka .ka-shards { transform: translateY(28%); }
+  .site .av-cover h2 { height: 77vw; }
+  .site .av-poster { overflow: visible; }
+  .av-poster .av-car { transform: translate(-380px,100px) scale(1.32); }
+  .av-poster .av-lines { transform: translate(0,175px); }
+  .site .site-phones { width: 30%; inset: calc(80px + 19vw) auto auto 7%; }
+}
+
+@media (max-width: 365px) {
+  .ka .ka-videos { gap: 0 12px; }
+  .ka .ka-videos a { gap: .35em; }
+  .ka .ka-videos a::before { width: 1.25em; height: 1.25em; }
+}
+
+/* Each cover owns its timeline. Nothing is pinned and native scrolling stays intact. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ka-poster { view-timeline-name: --ka-poster; }
+    .site .av-cover { view-timeline-name: --av-poster; }
+    .ka-type, .ka-shards, .av-car image, .av-lines, .site .site-phones {
+      animation-duration: auto;
+      animation-fill-mode: both;
+      animation-timing-function: linear;
+    }
+    .ka-type {
+      animation-name: ka-rise;
+      animation-timeline: --ka-poster;
+      animation-range: entry 0% entry 90%;
+    }
+    .ka-shards {
+      animation-name: ka-wind;
+      animation-timeline: --ka-poster;
+      animation-range: entry 0% exit 100%;
+    }
+    .av-car image, .av-lines, .site .site-phones {
+      animation-timeline: --av-poster;
+      animation-range: entry 0% exit 100%;
+    }
+    .av-car image {
+      /* Keep the two cropped edges outside the poster for the entire drive. */
+      transform-box: fill-box;
+      transform-origin: right bottom;
+      animation-name: av-drive;
+      animation-timing-function: cubic-bezier(.27,.44,.62,.75);
+    }
+    .av-lines { animation-name: av-trail; }
+    .site .site-phones .iphone { animation: none; }
+    .site .site-phones {
+      animation-name: av-phone;
+      animation-timing-function: cubic-bezier(.3,.4,.66,.72);
+    }
+    @keyframes ka-rise {
+      from { translate: 0 75px; }
+      to { translate: 0 0; }
+    }
+    @keyframes ka-wind {
+      from { translate: 110px -100px; }
+      to { translate: -115px 110px; }
+    }
+    @keyframes av-drive {
+      from { translate: 220px 132px; scale: .94; }
+      to { translate: 0 0; scale: 1.145; }
+    }
+    @keyframes av-trail {
+      from { translate: -108px 0; }
+      to { translate: 108px 0; }
+    }
+    @keyframes av-phone {
+      from { translate: 12% 27%; rotate: 9deg; }
+      to { translate: -11% -20%; rotate: -7deg; }
+    }
+    @media (max-width: 740px) {
+      .site .site-phones { animation-name: av-phone-compact; }
+      @keyframes av-phone-compact {
+        from { translate: -3% 12%; rotate: -4deg; }
+        to { translate: 12% -5%; rotate: 6deg; }
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-poster *, .ka-sections button::after { transition: none; }
+}

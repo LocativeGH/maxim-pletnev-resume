@@ -21,7 +21,6 @@
     }, { rootMargin: margin })
     groups.forEach(group => nearby.observe(group))
   }
-  prepareGallery('.sky-stills', '0px')
   prepareGallery('.site-phones', '600px 0px')
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -96,141 +95,6 @@
     try { await navigator.clipboard.writeText(copy.dataset.mail); copied.textContent = 'Адрес скопирован'; setTimeout(() => { copied.textContent = '' }, 2200) }
     catch { location.href = 'mailto:' + copy.dataset.mail }
   })
-
-  /* Skydee — заставка и запись прокрутки страницы «О проекте». */
-  const gallery = document.querySelector('.skydee-gallery')
-  const stage = gallery.querySelector('.skydee-stage')
-  const backdrop = stage.querySelector('.sky-land')
-  const tour = stage.querySelector('.sky-tour')
-  const show = stage.querySelector('.sky-show')
-  const stills = stage.querySelector('.sky-stills')
-  const scenes = [...show.querySelectorAll('button')]
-  const controls = gallery.querySelector('.skydee-switch')
-  const play = controls.querySelector('.sky-play')
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  let visible = false
-  let requested = !motion.matches
-  let progressFrame
-  let introTimer
-
-  function selectView(view, screen = 'sky-about') {
-    gallery.dataset.view = view
-    gallery.classList.remove('intro')
-    show.inert = view !== 'tour'
-    stills.inert = view !== 'still'
-    stills.classList.toggle('home', screen === 'sky-home')
-    stills.querySelector('.skydee-phone').setAttribute('aria-hidden', String(screen !== 'sky-home'))
-    for (const button of controls.querySelectorAll('[aria-pressed]')) {
-      const id = button.getAttribute('aria-controls')
-      button.setAttribute('aria-pressed', String(id === screen))
-      if (id === 'sky-about') continue
-      const img = document.getElementById(id)
-      if (id === screen) img.removeAttribute('aria-hidden')
-      else img.setAttribute('aria-hidden', 'true')
-    }
-  }
-
-  function progress() {
-    const t = tour.currentTime
-    const length = tour.duration || 13.5
-    play.style.setProperty('--total', t / length)
-    scenes.forEach((button, i) => {
-      const start = Number(button.dataset.time)
-      const end = Number(scenes[i + 1]?.dataset.time ?? length)
-      const part = Math.min(1, Math.max(0, (t - start) / (end - start)))
-      button.style.setProperty('--part', part)
-      if (t >= start && t < end) button.setAttribute('aria-current', 'step')
-      else button.removeAttribute('aria-current')
-    })
-    if (!tour.paused) progressFrame = requestAnimationFrame(progress)
-  }
-
-  function syncSkydee() {
-    const running = requested && visible && !document.hidden
-    const cover = gallery.dataset.view === 'cover'
-    play.classList.toggle('running', running)
-    gallery.classList.toggle('paused', !running)
-    clearTimeout(introTimer)
-    if (running && cover) {
-      gallery.classList.add('intro')
-      // Load both clips together. Keep the crest visible until the first tour frame is ready.
-      tour.preload = 'auto'
-      introTimer = setTimeout(() => {
-        tour.play().catch(onTourBlocked)
-      }, 800)
-      backdrop.play().catch(err => {
-        if (err.name !== 'AbortError' && requested && gallery.dataset.view === 'cover') startTour()
-      })
-    } else {
-      backdrop.pause()
-    }
-    if (running && gallery.dataset.view === 'tour') {
-      tour.play().catch(onTourBlocked)
-    } else tour.pause()
-  }
-
-  function onTourBlocked(err) {
-    if (err.name !== 'AbortError') { requested = false; syncSkydee() }
-  }
-
-  function startTour(time = 0) {
-    selectView('tour')
-    tour.currentTime = time
-    requested = true
-    syncSkydee()
-  }
-
-  tour.addEventListener('playing', () => {
-    if (gallery.dataset.view === 'cover') {
-      if (!requested || !visible || document.hidden) return tour.pause()
-      selectView('tour')
-      backdrop.pause()
-    }
-    cancelAnimationFrame(progressFrame)
-    progress()
-  })
-  tour.addEventListener('error', () => {
-    requested = false
-    selectView('cover')
-    syncSkydee()
-    play.hidden = true
-    controls.querySelector('[aria-pressed][aria-controls="sky-about"]').hidden = true
-  })
-  tour.addEventListener('ended', () => {
-    if (gallery.dataset.view !== 'tour') return
-    if (show.contains(document.activeElement)) play.focus({ preventScroll: true })
-    requested = false
-    selectView('cover')
-    cancelAnimationFrame(progressFrame)
-    play.style.removeProperty('--total')
-    syncSkydee()
-  })
-  scenes.forEach(button => button.addEventListener('click', () => startTour(Number(button.dataset.time))))
-  play.addEventListener('click', () => {
-    if (!requested && gallery.dataset.view !== 'tour') return startTour()
-    requested = !requested
-    syncSkydee()
-  })
-  for (const button of controls.querySelectorAll('[aria-pressed]')) {
-    button.addEventListener('click', () => {
-      const id = button.getAttribute('aria-controls')
-      if (id === 'sky-about') return startTour()
-      requested = false
-      selectView('still', id)
-      cancelAnimationFrame(progressFrame)
-      play.style.removeProperty('--total')
-      syncSkydee()
-    })
-  }
-  controls.hidden = false
-  document.addEventListener('visibilitychange', syncSkydee)
-  motion.addEventListener('change', () => {
-    if (motion.matches) { requested = false; syncSkydee() }
-  })
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .45
-    syncSkydee()
-  }, { threshold: .45 }).observe(stage)
 
   const gs = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText
   /* ── Агенты LibreChat: клик переключает разговор, ответ печатается. До первого клика агенты листаются сами. */
@@ -325,13 +189,6 @@
   gs.utils.toArray('.lead, .roles, .label, .c-row, .m-txt').forEach((el) => {
     gs.from(el, { opacity: 0, y: 30, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } })
   })
-
-  // Фон и логотип входят вместе. Запуск видео не меняет видимость логотипа.
-  gs.timeline({ scrollTrigger: { trigger: gallery, start: 'top 88%', once: true } })
-    .from(stage, { y: 32, scale: .965, opacity: 0, duration: .78, ease: 'expo.out' })
-    .from(stage.querySelector('.sky-crest img'), {
-      yPercent: 6, scale: .88, opacity: 0, duration: .95, ease: 'power3.out', clearProps: 'transform,opacity'
-    }, .08)
 
   /* ── Экраны кейса: сетка, плитки поднимаются по очереди, картинка чуть приближается. */
   gs.utils.toArray('.slide').forEach((s, i) => {

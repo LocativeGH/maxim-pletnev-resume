@@ -98,7 +98,7 @@ window.studioMotion = (() => {
   curtain.lastElementChild.append(filmEdge)
   function loadStrip() {
     if (strip.childElementCount) return
-    const frames=['zest','sdvig','hrum','temp','kaelara','sloy','skydee','forma','avtoapp','tishe','maxim']
+    const frames=['zest','sdvig','hrum','temp','kaelara','sloy','forma','avtoapp','tishe','maxim']
     for (const id of frames) {
       const image=new Image()
       image.alt=''

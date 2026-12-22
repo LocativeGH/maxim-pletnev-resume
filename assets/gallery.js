@@ -28,16 +28,6 @@
       frames: ['Обложка сайта FORMA', 'Первый экран с домом среди сосен', 'Редакционная сетка главной', 'Страница резиденции', 'Мобильные экраны']
     },
     {
-      id: 'zest', title: 'ZEST', role: 'Билборд для лимонада', tags: ['ads'], concept: true,
-      text: 'Взял банку крупным планом, показал вкус через срез грейпфрута и превратил звук открывающейся банки в заголовок. Марку и производителя придумал для проекта.',
-      frames: ['Грейпфрутовый лимонад ZEST', 'Билборд в городской среде']
-    },
-    {
-      id: 'skydee', title: 'Skydee', role: 'Дизайн и разработка игрового сайта', tags: ['web','games'], detail: 'skydee', demo: true,
-      text: 'Мой проект на базе World of Warcraft. Сделал дизайн, анимацию, фронтенд и бэкенд. В оружейной можно найти персонажа и рассмотреть его экипировку.',
-      frames: ['Обложка Skydee', 'Первый экран', 'Новости и разделы главной', 'Оружейная и страница персонажа', 'Визуальная система']
-    },
-    {
       id: 'trailer', title: 'Трейлер Kaelara', role: 'Трейлер от сценария до озвучки', tags: ['motion','games'], detail: 'motion',
       text: 'Написал сценарий и сам снял все сцены. Сделал графику и анимацию, смонтировал трейлер и проработал саунд-дизайн. За кадром звучит мой голос.',
       video: 'assets/motion/trailer.mp4', poster: 'assets/motion/trailer.webp'
@@ -46,6 +36,11 @@
       id: 'stream', title: 'Kaelara для Twitch', role: 'Оформление стримов', tags: ['motion','games'], detail: 'motion',
       text: 'Подготовил заставки, переходы между сценами, рамки для камеры и панели канала. В ролике без звука показываю, как они работают в эфире.',
       video: 'assets/motion/stream.mp4', poster: 'assets/motion/stream.webp'
+    },
+    {
+      id: 'zest', title: 'ZEST', role: 'Билборд для лимонада', tags: ['ads'], concept: true,
+      text: 'Взял банку крупным планом, показал вкус через срез грейпфрута и превратил звук открывающейся банки в заголовок. Марку и производителя придумал для проекта.',
+      frames: ['Грейпфрутовый лимонад ZEST', 'Билборд в городской среде']
     },
     {
       id: 'avtoapp', title: 'AvtoApp', role: 'Сайт для автомобилистов', tags: ['web'], detail: 'site', demo: true,
@@ -215,7 +210,7 @@
     currentFilter = key
     for (const b of filtersBar.children) b.setAttribute('aria-pressed', b.dataset.key === key)
     const visible = projects.filter(p=>matches(p,key))
-    // Keep the website pair and both films in their own rows in the full selection.
+    // Pair the two films, then keep adjacent landscape compositions together.
     const length = visible.length
     const pairs = length % 3 === 1 ? 4 : length % 3
     for (const p of projects) {
@@ -223,7 +218,7 @@
       const item = items.get(p.id)
       item.hidden = i < 0
       item.classList.toggle('expanded', key === 'all'
-        ? ['zest','skydee','trailer','stream'].includes(p.id) || i >= length-2
+        ? ['trailer','stream','zest','avtoapp','sdvig','maxim'].includes(p.id) || i >= length-2
         : i >= length-pairs)
       item.classList.toggle('solo',length%2===1 && i===length-1)
     }
