@@ -4,7 +4,8 @@
   const $ = sel => sel==='#works' ? root : root.querySelector(sel)
   const studio = window.studioMotion
   const icon = id => '<svg class="icon" aria-hidden="true"><use href="#'+id+'"/></svg>'
-  const file = (id, index) => 'assets/folio/' + id + '-' + index + '.webp' + (['hrum','zest','sdvig'].includes(id) ? '?v=2' : '')
+  const imageVersions = { hrum: 2, sdvig: 2, zest: 3, temp: 2, sloy: 2, tishe: 2 }
+  const file = (id, index) => 'assets/folio/' + id + '-' + index + '.webp' + (imageVersions[id] ? '?v=' + imageVersions[id] : '')
   const filters = { all: 'Все работы', web: 'Сайты', ads: 'Реклама', branding: 'Айдентика', games: 'Игры', motion: 'Моушн' }
   const projects = [
     {
