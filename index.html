@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Максим Плетнев — Creative Developer / AI Product Builder</title>
+<title>Максим Плетнев · Моушн-дизайн, сайты и разработка</title>
 <meta name="description" content="Разрабатываю веб-приложения, автоматизирую бизнес-процессы, проектирую интерфейсы и создаю рекламные ролики. В портфолио — Kaelara, Valkyrion, Skydee и AvtoApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://maximpletnev.ru/og-portfolio.jpg">
 <meta name="twitter:image:alt" content="Максим Плетнев, Creative Developer &amp; Designer. Проектирую интерфейсы, пишу код и создаю рекламные ролики.">
 <meta name="theme-color" content="#f2f1f6">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d0b14'/%3E%3Ctext x='16' y='21.5' font-family='Arial Black,sans-serif' font-size='13' font-weight='900' fill='white' text-anchor='middle'%3EМП%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="assets/folio/mark.svg">
 <script>
   document.documentElement.classList.replace('no-js', 'js')
   // Оставляем миниатюру до полной загрузки обложки.
@@ -34,32 +34,49 @@
 <link rel="stylesheet" href="assets/site.css?v=59">
 <link rel="stylesheet" href="assets/kaelara.css?v=8">
 <link rel="stylesheet" href="assets/showcase.css?v=60">
+<link rel="stylesheet" href="assets/portfolio.css?v=4">
+<link rel="stylesheet" href="assets/studio.css?v=5">
 <noscript><style>img[data-src] { display: none; }</style></noscript>
 </head>
 <body>
+<a class="to-work" href="#works">Перейти ко всем работам</a>
 
 <canvas class="aurora" aria-hidden="true"></canvas>
 <div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="top">
-  <a class="brand" href="#top" aria-label="Максим Плетнев, Creative Developer / AI Product Builder. В начало">Максим Плетнев<span>Creative Developer / AI Product Builder</span></a>
+  <a class="brand" href="#top" aria-label="Максим Плетнев. В начало">
+    <span class="monogram" aria-hidden="true">
+      <svg viewBox="0 0 156 121" width="40" height="31">
+        <path d="M0 121V0H35C44.3333 0 51 6 55 18L78 80L101 18C105 6 111.667 0 121 0H156V121H118V51L91 121H65L38 51V121H0Z"/>
+      </svg>
+      <canvas width="234" height="182"></canvas>
+    </span>
+    Максим Плетнев
+  </a>
   <nav aria-label="Разделы">
-    <a href="#motion">Моушн-дизайн</a>
+    <a href="#motion">Моушн</a>
     <a href="#kaelara">Kaelara</a>
     <a href="#skydee">Skydee</a>
     <a href="#site">AvtoApp</a>
     <a href="#automation">AI-заявки</a>
     <a href="#case">Портал</a>
+    <a href="#works" class="all-work" aria-label="Все работы (15)">
+      <span class="fan" aria-hidden="true"><img src="assets/folio/zest-1.webp" alt=""><img src="assets/folio/forma-1.webp" alt=""><img src="assets/folio/hrum-1.webp" alt=""></span>
+      <span>Работы<sup>15</sup></span>
+    </a>
     <a href="#contact" class="pill">Связаться</a>
   </nav>
+  <div class="read-line" aria-hidden="true"></div>
 </header>
+<div class="transition-curtain" aria-hidden="true"><div></div><div></div></div>
 
 <main id="top">
   <section class="motion" id="motion" aria-labelledby="motion-heading">
     <div class="opening">
       <div class="opening-copy">
-        <h1 class="h-hero" id="motion-heading"><em><span>Моушн-дизайн</span></em> <span><span>и&nbsp;разработка</span></span></h1>
-        <p>Создаю сайты, интерфейсы, рекламные&nbsp;ролики и&nbsp;сервисы для&nbsp;автоматизации бизнеса.</p>
+        <h1 class="h-hero" id="motion-heading" aria-label="Моушн-дизайн и разработка"><em><span aria-hidden="true" class="type-line"><span class="head-stroke" style="--cue:16ms">Мо</span><span class="head-stroke" style="--cue:47ms">уш</span><span class="head-stroke" style="--cue:78ms">н-</span><span class="head-stroke" style="--cue:109ms">ди</span><span class="head-stroke" style="--cue:140ms">за</span><span class="head-stroke" style="--cue:171ms">йн</span></span></em><span><span aria-hidden="true" class="type-line"><span class="head-stroke" style="--cue:148ms">и&nbsp;</span><span class="head-stroke" style="--cue:179ms">раз</span><span class="head-stroke" style="--cue:210ms">ра</span><span class="head-stroke" style="--cue:241ms">бот</span><span class="head-stroke" style="--cue:272ms">ка</span></span></span></h1>
+        <p>Делаю сайты и игровые интерфейсы, создаю айдентику и монтирую рекламные ролики.</p>
       </div>
       <div class="ribbon" aria-hidden="true">
         <svg viewBox="0 0 380 200" fill="none"><path d="M190 100C390-109 390 260 190 100S-10 309 190 100Z" stroke="currentColor" stroke-width="46"/></svg>
@@ -370,6 +387,62 @@
   </section>
 
   <!-- Проекты: бенто -->
+  <section class="folio" id="works" aria-label="Галерея работ" tabindex="-1">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-9-9 9 9-9 9"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M4 4 20 20M4 20 20 4"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m8 16 8-8M10 6l2-2a5.65 5.65 0 0 1 8 8l-2 2M14 18l-2 2a5.65 5.65 0 0 1-8-8l2-2"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5Q6 2 7.4 2.8L22 11Q23.5 12 22 13L7.4 21.2Q6 22 6 20.5Z"/></symbol>
+  </svg>
+    <div class="signature">
+      <h2 class="sculpture wrap">
+        <span class="sr">Все работы Максима Плетнева</span>
+        <span class="word" aria-hidden="true"><i style="--from:0%;--to:76.7%"></i><i style="--from:23.3%;--to:53.9%"></i><i style="--from:46.1%;--to:30.5%"></i><i style="--from:69.5%;--to:23.599999999999994%"></i><i style="--from:76.4%;--to:0%"></i></span>
+        <img class="chrome" src="assets/folio/chrome.webp" alt="" width="1592" height="531">
+        <img class="glass" src="assets/folio/glass.webp" alt="" width="1592" height="637">
+      </h2>
+    </div>
+    <div class="wrap projects">
+      <div class="portfolio-tools" hidden>
+        <div class="filters" role="group" aria-label="Направление"></div>
+        <div class="views" role="group" aria-label="Вид портфолио">
+          <button type="button" aria-pressed="true" aria-label="Галерея" title="Галерея" data-view="grid"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h8.5v8.5H2zm11.5 0H22v8.5h-8.5zM2 13.5h8.5V22H2zm11.5 0H22V22h-8.5z"/></svg></button>
+          <button type="button" aria-pressed="false" aria-label="Список" title="Список" data-view="list"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5h22M1 12h22M1 19h22"/></svg></button>
+        </div>
+      </div>
+      <div class="collection">
+        <div id="gallery"></div>
+        <div class="preview" aria-hidden="true"></div>
+      </div>
+    </div>
+    <dialog data-lenis-prevent id="viewer" aria-labelledby="name">
+    <div class="sheet">
+      <div class="case-head">
+        <h2 id="name"></h2>
+        <button type="button" class="share" aria-label="Скопировать ссылку" title="Скопировать ссылку"><svg class="icon" aria-hidden="true"><use href="#link"/></svg></button>
+        <button type="button" class="exit" aria-label="Закрыть" title="Закрыть (Esc)" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="notice" role="status"></div>
+      <div class="board">
+        <div class="media"></div>
+        <div class="controls">
+          <button type="button" class="prev" aria-label="Предыдущий кадр"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="thumbs" role="group" aria-label="Кадры проекта"></div>
+          <button type="button" class="next" aria-label="Следующий кадр"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="story">
+        <div class="caption"></div>
+        <p class="description"></p>
+        <div class="actions"></div>
+        <button type="button" class="advance">Следующая работа <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <span class="sr" id="position" aria-live="polite"></span>
+    </div>
+  </dialog>
+  </section>
+
   <section class="work" id="work">
     <h2 class="h2" data-split>Другие проекты</h2>
     <div class="bento">
@@ -433,12 +506,14 @@
 
 <script src="assets/motion.js?v=49" defer fetchpriority="high"></script>
 <script id="ribbon-frames" src="assets/motion/ribbon-frames.js" async fetchpriority="low"></script>
-<script src="assets/showcase.js?v=56" defer></script>
+<script src="assets/showcase.js?v=59" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
 <script src="assets/kaelara.js?v=57" defer></script>
-<script src="assets/site.js?v=54" defer></script>
+<script src="assets/site.js?v=55" defer></script>
+<script src="assets/studio.js?v=3" defer></script>
+<script src="assets/portfolio.js?v=5" defer></script>
 </body>
 </html>

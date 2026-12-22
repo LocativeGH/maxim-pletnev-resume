@@ -272,11 +272,22 @@
   if (window.Lenis) {
     lenis = new window.Lenis({ duration: 1.15, smoothWheel: true })
     lenis.on('scroll', ST.update)
+    // Let the portfolio switch chapters without a long scroll through every case.
+    window.addEventListener('studio:jump', event => {
+      lenis.resize()
+      lenis.scrollTo(event.detail, { immediate: true, force: true })
+      event.preventDefault()
+    })
     gs.ticker.add((t) => lenis.raf(t * 1000))
     gs.ticker.lagSmoothing(0)
     document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href'); const el = id === '#top' ? 0 : document.querySelector(id)
-      if (el !== null) { e.preventDefault(); lenis.scrollTo(el, { duration: 1.12 }) }
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.hash === '#works') return
+      const id = a.getAttribute('href'); const el = id === '#top' ? 0 : document.getElementById(id.slice(1))
+      if (el !== null) {
+        e.preventDefault()
+        if (location.hash !== id) history.pushState(null, '', id)
+        lenis.scrollTo(el, { duration: 1.12 })
+      }
     }))
   }
 

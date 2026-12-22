@@ -1,0 +1,179 @@
+/* Navigation stays attached to the original case sequence. */
+/* Keep the grid and the fixed header in place when a modal locks scrolling. */
+html { scrollbar-gutter: stable }
+html:has(#viewer[open]) { background-color: #111114 }
+:root { --mast-height: 80px; --silk: cubic-bezier(.18,.86,.18,1) }
+.to-work:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.to-work:focus { position: fixed; top: 8px; left: 8px; z-index: 99; background: var(--paper); padding: 8px 16px }
+.top { transition: color .36s; align-items: center }
+.top::before { transition: background-color .38s }
+.top .brand { display: inline-flex; gap: .65em; align-items: center; flex-shrink: 0; font-size: clamp(17px,1.35vw,32px); letter-spacing: -.038em }
+.top .brand .monogram {
+  position: relative; flex: none; width: 2em; aspect-ratio: 156/121; margin: 0;
+  font-size: inherit; color: var(--v); fill: currentColor; transition: color .36s; pointer-events: none;
+}
+body:has(.top .brand:hover) .cursor { visibility: hidden }
+.monogram svg, .monogram canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100% }
+.monogram canvas { inset: -15%; width: 130%; height: 130%; visibility: hidden }
+.monogram.playing canvas { visibility: visible }
+.monogram.playing svg { visibility: hidden }
+.top .read-line { position: absolute; inset: auto 0 0; height: 2px; transform-origin: left center; transform: scaleX(0); background: var(--v); pointer-events: none }
+.top nav a.all-work:not(.pill) {
+  display: inline-flex; align-items: center; gap: 12px; line-height: 1;
+  padding-inline: clamp(8px,1.28vw,34px); min-height: 44px;
+}
+.all-work sup { margin-left: .25em; font-size: .68em; font-weight: 650; color: var(--v) }
+.fan { display: block; position: relative; width: 2.35em; height: 1.65em; perspective: 320px; margin-right: .25em }
+.fan img {
+  position: absolute; width: 100%; height: 100%; top: 0; left: 0; object-fit: cover;
+  border-radius: .26em; transform-origin: 50% 104%; transition: transform .63s var(--silk);
+}
+.fan img:first-child { transform: translate(-14%,-6%) rotate(-14deg) }
+.fan img:nth-child(2) { transform: translate(10%,-9%) rotate(9deg) }
+.fan img:last-child { transform: translate(2%,6%) rotate(-3deg) }
+@media (hover:hover) {
+  .all-work:is(:hover,:focus-visible) .fan img:first-child { transform: translate(-27%,-8%) rotate(-29deg) }
+  .all-work:is(:hover,:focus-visible) .fan img:nth-child(2) { transform: translate(27%,-9%) rotate(27deg) }
+  .all-work:is(:hover,:focus-visible) .fan img:last-child { transform: translateY(-17%) scale(1.02) }
+}
+.top.night { color: #f5f4fb; --v: #bca4ff }
+.top.night::before { background: #111114 }
+.top.night .pill { background: #f5f4fb; color: #15141a }
+@media (hover:hover) { .top.night nav a:hover { background: #26252c; color: #f6f5fb } }
+@media (hover:none) {
+  .top nav a.all-work:hover { background: transparent }
+  .top nav a.all-work:active { opacity: .7 }
+}
+.top.night .all-work { color: var(--v) }
+.transition-curtain { position: fixed; inset: 0; z-index: 101; display: none; contain: strict }
+.transition-curtain.running { display: block }
+.transition-curtain > div { position: absolute; inset: -2px; background: #a287fc; transform: translateY(101%) }
+.transition-curtain > div:last-child { background: #111114 }
+html:has(.transition-curtain.running) .cursor { visibility: hidden }
+.folio .item, .folio .preview { -webkit-tap-highlight-color: transparent }
+.folio #gallery { overflow-anchor: none }
+.folio .art .alternate { pointer-events: none }
+.folio .item:focus-visible { outline-offset: 6px }
+.folio #viewer[open] { background: transparent; isolation: isolate; overflow-x: hidden }
+.folio #viewer::before { content: ''; position: fixed; inset: -1px; z-index: -1; background: var(--bg) }
+.folio #viewer.waking::before { animation: studio-shade .52s var(--silk) both }
+.cinema[open]::backdrop { animation: studio-shade .5s ease-out }
+.folio #viewer .sheet .case-head { background: transparent }
+.folio #viewer .media video { border-radius: 0 }
+.opening .h-hero { font-kerning: normal }
+.head-stroke { display: inline-block; transform-origin: 0 90% }
+.motion .opening .h-hero .type-line { white-space: nowrap; overflow: clip; display: block; padding-block: .12em .2em; margin-block: -.12em -.2em }
+.film-art picture { display: block }
+.film .film-play { overflow: hidden }
+@keyframes studio-shade { from { opacity: 0 } }
+@keyframes studio-stroke {
+  from { transform: translate3d(0,116%,0) rotate(7deg); }
+  to { transform: none }
+}
+@keyframes studio-film { from { clip-path: inset(0 0 100% 0 round var(--corner)) } to { clip-path: inset(0 round var(--corner)) } }
+@keyframes studio-push { from { transform: translate3d(0,8%,0) scale(1.19) } to { transform: none } }
+@keyframes studio-roll { from { transform: perspective(700px) translateY(25px) rotateX(-62deg); opacity: 0 } }
+@media (prefers-reduced-motion:no-preference) {
+  .opening .h-hero .type-line { animation: none }
+  .opening .head-stroke { animation: studio-stroke .94s cubic-bezier(.17,.8,.2,1) var(--cue) backwards }
+  .opening-copy p { animation-duration: .9s; animation-delay: .34s }
+  .opening .ribbon { animation-duration: 1.45s }
+  .films article .film-art, .films article + article .film-art { animation: none }
+  .motion .films article { animation: studio-film .96s var(--silk) .17s backwards }
+  .motion .films article + article { animation-delay: .25s }
+  .films article .film-art picture { animation: studio-push 1.55s var(--silk) .21s backwards }
+  .films article + article .film-art picture { animation-delay: .31s }
+  .motion .films article:first-child .film-play, .motion .films article:first-child .film-play svg,
+  .films article h2, .films article .film .mono { animation-delay: .55s }
+  .films article + article .film-play,.films article + article h2,.films article + article .film .mono { animation-delay: .64s }
+  .motion .hero-cases a { animation: studio-roll .79s var(--silk) calc(.43s + var(--rank,0)*.05s) backwards }
+  .hero-cases a:nth-child(2) { --rank: 1 }
+  .hero-cases a:nth-child(3) { --rank: 2 }
+  .hero-cases a:nth-child(4) { --rank: 3 }
+  .hero-cases a:nth-child(5) { --rank: 4 }
+  .hero-cases a svg { animation-delay: .69s }
+  .hero-cases a:hover svg { transform: rotate(-90deg) }
+  .hero-cases a svg { transition: transform .6s var(--silk) }
+}
+@media (min-width:761px) and (max-width:1280px) {
+  .top nav a:not(.pill) { padding-inline: 8px }
+  .top nav a { font-size: 15px }
+  .top nav a.all-work:not(.pill) { gap: 7px; padding-inline: 8px }
+}
+@media (min-width:761px) and (max-width:1100px) {
+  .top nav a[href="#automation"],.top nav a[href="#case"] { display: none }
+}
+@media (min-width:761px) and (max-width:915px) {
+  .top nav a:not(.all-work):not(.pill) { display: none }
+}
+@media (max-width:760px) {
+  .top { padding-block: 14px }
+  .top .brand { font-size: clamp(14px,3.8vw,20px); gap: 7px }
+  .top .brand .monogram { width: 1.76em }
+  .top nav { gap: 4px }
+  .top nav a:not(.pill):not(.all-work) { display: none }
+  .top nav a.all-work:not(.pill) { display: inline-flex; gap: 6px; min-height: 42px; padding: 0 6px; font-size: 14px }
+  .top nav .pill { font-size: 14px; padding: 10px 14px }
+  .folio #viewer .sheet .case-head { background: #111114 }
+  .opening .ribbon { width: 37%; height: 23vw }
+}
+@media (max-width:505px) {
+  .top .fan { display: none }
+  .top .brand { max-width: 126px; line-height: 1.03; font-size: 15px }
+  .top .brand .monogram { width: 2.2em }
+}
+@media (max-width:370px) {
+  .top .brand { max-width: 95px; font-size: 13px }
+  .top .brand .monogram { width: 1.7em }
+  .top nav a.all-work:not(.pill),.top nav .pill { font-size: 13px }
+  .top nav .pill { padding-inline: 11px }
+  .top .all-work sup { display: none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .top *, .cinema[open]::backdrop { transition: none; animation: none }
+}
+/* A short moving strip runs along the leading edge of the chapter change. */
+.transition-curtain .splice { position: absolute; inset: 0 -12vw auto; height: clamp(102px,13vw,230px); background: #18161e; overflow: hidden }
+.splice::before,.splice::after {
+  content: ''; position: absolute; left: 0; width: 100%; height: 5.2%; background: #c4aaff;
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 23 8' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='12' height='8' rx='1.8'/%3E%3C/svg%3E") 0 0 / auto 100% repeat-x;
+}
+.splice::before { top: 4% }
+.splice::after { bottom: 4% }
+.splice span { position: absolute; inset: 13% 0; display: flex; justify-content: center; gap: .55vw }
+.splice img { max-width: none; flex: none; height: 100%; width: auto; object-fit: cover; border-radius: 2px }
+.transition-curtain.backward .splice { inset-block: auto 0 }
+.cinema.leaving::backdrop { animation: studio-fade .44s ease both }
+.folio #viewer.leaving::before { animation: studio-fade .44s ease both }
+dialog.leaving { pointer-events: none }
+@keyframes studio-fade { from { opacity:1 } to { opacity:0 } }
+@media (max-width:760px) {
+  .folio .filters sup { align-self: center; margin: 0; transform: translateY(-.48em) }
+  .folio .filters button::after { bottom: 5px }
+  .folio .filters button { min-height: 44px }
+  .folio .views button { width: 40px }
+  .folio .controls > button { width: 42px; height: 42px }
+  .folio .thumbs { gap: 6px }
+  .folio .thumbs button { flex-shrink: 1; min-width: 32px }
+  .folio .media video { height: auto; aspect-ratio: 16/9; max-height: 100% }
+  .folio .actions { gap: 8px; max-width: 450px }
+  .folio .actions > :is(button,a) {
+    justify-content: center; gap: 6px; min-height: 48px;
+    padding: 10px 6px; font-size: clamp(14px,3.7vw,16px);
+  }
+  .folio .actions > :only-child { min-width: 175px; padding-inline: 16px }
+  .folio .actions:has(> :nth-child(2)) { display: grid; grid-template-columns: 46fr 54fr }
+}
+@media (max-width:660px) {
+  .folio .filters {
+    display: grid; grid-template-columns: repeat(3,max-content);
+    column-gap: clamp(9px,12vw - 33px,28px); justify-items: start;
+  }
+}
+@media (max-width:365px) {
+  .folio .views button { width: 36px }
+  .folio .actions:has(> :nth-child(2)) { grid-template-columns: 1fr }
+}
+@media (min-width:761px) and (max-width:940px) {
+  .folio .filters { font-size: 15px; column-gap: 16px }
+}
